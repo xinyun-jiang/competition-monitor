@@ -1,0 +1,345 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+  <title>关于举办南阳理工学院首届智能体大赛的通知-南阳理工学院计算机与软件学院</title><meta name="pageType" content="3">
+<meta name="pageTitle" content="关于举办南阳理工学院首届智能体大赛的通知">
+<META Name="keywords" Content="南阳理工学院计算机与软件学院,学院公告,理工学院,智能,体,大赛,南阳,通知,举办" />
+<META Name="description" Content="各教学院：为深入贯彻国家网信办、国家发展改革委、工业和信息化部联合印发的《智能体规范应用与创新发展实施意见》精神，进一步落实学校“以赛促教、以赛促学、赛训结合”的人才培养理念，巩固竞赛成果，扩大赛事受益面，挖掘和培育具备工程落地能力的智能体开发团队，为省级、国家级赛事储备优质项目，推动智能体技术在各学科专业的交叉融合应用，经研究，决定举办南阳理工学院首届智能体大赛。现将有关事宜通知如下：一、大赛主题“..." />
+
+    <script type="text/javascript" src="../../js/jquery.min.js"></script>
+    <script type="text/javascript" src="../../js/jquery.SuperSlide.js"></script>
+  <link rel="stylesheet" href="../../style/style.css" type="text/css" media="all" />
+  <link href="../../z_z_j_g_y_g_y_x_y__files/style11.css" rel="stylesheet" type="text/css">
+
+<!--Announced by Visual SiteBuilder 9-->
+<link rel="stylesheet" type="text/css" href="../../_sitegray/_sitegray_d.css" />
+<script language="javascript" src="../../_sitegray/_sitegray.js"></script>
+<!-- CustomerNO:77656262657232307e7a475253515742000200004f51 -->
+<link rel="stylesheet" type="text/css" href="../../content.vsb.css" />
+<script type="text/javascript" src="/system/resource/js/vsbscreen.min.js" id="_vsbscreen" devices="pc|pad"></script>
+<script type="text/javascript" src="/system/resource/js/counter.js"></script>
+<script type="text/javascript">_jsq_(1045,'/content.jsp',37101,2072435098)</script>
+</head>
+<body>
+<div id="header">
+    <div class="head_top jz">
+    <div class="logo">
+<table border="0" cellspacing="0" cellpadding="0"><tr><td><img src="../../images/logo.png" border="0" alt="计算机与软件学院" title="计算机与软件学院"></td></tr></table></div>
+   <!---搜索-->
+    <div class="header_ser"><!-- 3.1.3版本 -->
+
+
+
+<script language="javascript" src="/system/resource/js/base64.js"></script><script language="javascript" src="/system/resource/js/jquery/jquery-latest.min.js"></script><script language="javascript" src="/system/resource/vue/vue.js"></script><script language="javascript" src="/system/resource/vue/bluebird.min.js"></script><script language="javascript" src="/system/resource/vue/axios.js"></script><script language="javascript" src="/system/resource/vue/polyfill.js"></script><script language="javascript" src="/system/resource/vue/token.js"></script><LINK href="/system/resource/vue/static/element/index.css" type="text/css" rel="stylesheet"><script language="javascript" src="/system/resource/vue/static/element/index.js"></script><script language="javascript" src="/system/resource/vue/static/public.js"></script><script language="javascript" src="/system/resource/openapp/search/js/containsHtmlTags.js"></script><script language="javascript" src="/system/resource/openapp/search/layui/layui.js"></script><div id="divu1"></div>
+<script type="text/html" id="htmlu1">
+    <div id="appu1">
+        <div v-if="!isError">
+            <input type="text" class="ss_k" placeholder="全文搜索" autocomplete=off v-model=query.keyWord @keyup.enter="onSubmit">
+            <input name="" type="image" value="" class="ss_an" src="../../images/ser.png" v-on:click="onSubmit()"/>
+        </div>
+        <div v-if="isError" style="color: #b30216; font-size:18px;text-align: center;padding:20px;">
+            应用维护中！
+        </div>
+    </div>
+</script>
+<script>
+    $("#divu1").html($("#htmlu1").text());
+</script>
+<script>
+    var appOwner = "2072435098";
+    var token = 'tourist';
+    var urlPrefix = "/aop_component/";
+
+    jQuery.support.cors = true;
+    $.ajaxSetup({
+        beforeSend: function (request, settings) {
+            request.setRequestHeader("Authorization", token);
+            request.setRequestHeader("owner", appOwner);
+        }
+    });
+
+    new Vue({
+        el: "#appu1",
+        data: function () {
+            return {
+                query: {
+                    keyWord: "",//搜索关键词
+                    owner: appOwner,
+                    token: token,
+                    urlPrefix: urlPrefix,
+                    lang:"i18n_zh_CN"
+                },
+                isError: false
+            }
+        },
+        mounted: function () {
+            var _this = this;
+            // _this.init();
+        },
+        methods: {
+            init: function(){
+                $.ajax({
+                    url: "/aop_component//webber/search/test",
+                    type: "get",
+                    success: function (response) {
+                        if (response.code == "0000") {
+                        } else if (response.code == "220") {
+                            _this.isError = true;
+                            console.log(response);
+                        } else if (!response.code) {
+                            _this.isError = true;
+                            console.log(response);
+                        }
+                    },
+                    error: function (response) {
+                        _this.isError = true;
+                    }
+                });
+            },
+            onSubmit: function (e) {
+                var url = "/aop_views/search/modules/resultpc/soso.html";
+                if ("10" == "1" || "10" == "2") {
+                    url = "" + url;
+                }
+                var _this = this;
+                var query = _this.query;
+                if (url.indexOf("?") > -1) {
+                    url = url.split("?")[0];
+                }
+                if (query.keyWord) {
+                    var query = new Base64().encode(JSON.stringify(query));
+                    window.open(url + "?query=" + query);
+                } else {
+                    alert("请填写搜索内容")
+                }
+            },
+        }
+    })
+</script>
+
+<script>
+   var appElementu1 = document.querySelector("#appu1");
+   if (appElementu1 && appElementu1.__vue__) {
+
+   } else {
+      $("#divu1").html($("#htmlu1").text());
+      var appOwner = "2072435098";   
+      var urlPrefix = "/aop_component/";
+      var ifLogin="";
+      var token = ifLogin=='true'?gettoken(10, true).trim():'tourist';
+      if (containsHtmlTags(token) || !token) { 
+         token = 'tourist';
+      }
+      jQuery.support.cors = true;
+      $.ajaxSetup({
+        beforeSend: function (request, settings) {
+            request.setRequestHeader("Authorization", token);
+            request.setRequestHeader("owner", appOwner);
+        }
+      });
+      var queryInfou1 = {
+        query: {
+            keyWord: "",//搜索关键词
+            owner: appOwner,
+            token: token,
+            urlPrefix: urlPrefix,
+            lang:"i18n_zh_CN"
+        },
+        isError: false
+      };
+      function keyUpFunu1(e){
+        var theEvent = e || window.event;
+        var keyCode = theEvent.keyCode || theEvent.which || theEvent.charCode;
+        if(keyCode == 13){
+          onSubmitu1();
+        }
+      };
+
+      function onSubmitu1(e) {
+        queryInfou1.query.keyWord= $("#appu1  .qwss").val();
+        
+        var url = "/aop_views/search/modules/resultpc/soso.html";      
+        if ("10" == "1" || "10" == "2") {
+           url = "" + url;
+        }
+        var query = queryInfou1.query;
+        if (url.indexOf("?") > -1) {
+            url = url.split("?")[0];
+        }
+        if (query.keyWord) {
+            var query = new Base64().encode(JSON.stringify(query));
+            window.open(url + "?query=" + query);
+        } else {
+            alert("请填写搜索内容")
+        }
+      };
+   }
+</script></div>
+    <!---搜索 end-->
+    <div class="clear"></div>
+    </div>
+    <!------导航----->
+   <div id="nav">
+        <div id="menu"> <ul class="menu">
+                              <li><a href="../../index.htm" title="网站首页" class="parent" target="_blank"><span>网站首页</span></a>
+                 </li>
+                <li><a href="../../xygk/xygk.htm" title="学院概况" target="_blank"><span>学院概况</span></a>
+                    <div><ul>
+                        <li><a href="../../xygk/xygk.htm" title="学院概况" target="_blank"><span>学院概况</span></a></li>  <li><a href="../../xygk/zzjg.htm" title="组织结构" target="_blank"><span>组织结构</span></a></li>  <li><a href="../../xygk/xrld.htm" title="现任领导" target="_blank"><span>现任领导</span></a></li>  <li><a href="../../xygk/szdw.htm" title="师资队伍" target="_blank"><span>师资队伍</span></a></li>  <li><a href="../../xygk/mtbd.htm" title="媒体报道" target="_blank"><span>媒体报道</span></a></li>  <li><a href="../../xygk/English.htm" title="English" target="_blank"><span>English</span></a></li>
+                     
+                     </ul></div>
+</li>
+                <li><a href="../../dwsz/zzgk.htm" title="党务思政" target="_blank"><span>党务思政</span></a>
+                    <div><ul>
+                        <li><a href="../../dwsz/zzgk.htm" title="组织概况" target="_blank"><span>组织概况</span></a></li>  <li><a href="../../dwsz/gzzd.htm" title="规章制度" target="_blank"><span>规章制度</span></a></li>  <li><a href="../../dwsz/djdt.htm" title="党建动态" target="_blank"><span>党建动态</span></a></li>  <li><a href="../../dwsz/xxyd.htm" title="学习园地" target="_blank"><span>学习园地</span></a></li>
+                     
+                     </ul></div>
+</li>
+                <li><a href="../../xwgg/xyxw.htm" title="新闻公告" target="_blank"><span>新闻公告</span></a>
+                    <div><ul>
+                        <li><a href="../../xwgg/xyxw.htm" title="学院新闻" target="_blank"><span>学院新闻</span></a></li>  <li><a href="../../xwgg/xygg.htm" title="学院公告" target="_blank"><span>学院公告</span></a></li>
+                     
+                     </ul></div>
+</li>
+                <li><a href="../../rcpy/gzzd.htm" title="人才培养" target="_blank"><span>人才培养</span></a>
+                    <div><ul>
+                        <li><a href="../../rcpy/gzzd.htm" title="规章制度" target="_blank"><span>规章制度</span></a></li>  <li><a href="../../rcpy/jxzz.htm" title="教学组织" target="_blank"><span>教学组织</span></a></li>  <li><a href="../../rcpy/zyjs.htm" title="专业介绍" target="_blank"><span>专业介绍</span></a></li>  <li><a href="../../rcpy/jxcg.htm" title="教学成果" target="_blank"><span>教学成果</span></a></li>  <li><a href="../../rcpy/xzzx.htm" title="下载中心" target="_blank"><span>下载中心</span></a></li>
+                     
+                     </ul></div>
+</li>
+                <li><a href="https://soft.nyist.edu.cn/xkjs/xkpt.htm" title="学科建设" target="_blank"><span>学科建设</span></a>
+                    <div><ul>
+                        <li><a href="../../xkjs/xkpt.htm" title="学科平台" target="_blank"><span>学科平台</span></a></li>  <li><a href="../../xkjs/sys.htm" title="实验室" target="_blank"><span>实验室</span></a></li>
+                     
+                     </ul></div>
+</li>
+                <li><a href="../../xsgz/xgdt.htm" title="学生工作" target="_blank"><span>学生工作</span></a>
+                    <div><ul>
+                        <li><a href="../../xsgz/xgdt.htm" title="学工动态" target="_blank"><span>学工动态</span></a></li>  <li><a href="../../xsgz/xszz.htm" title="学生组织" target="_blank"><span>学生组织</span></a></li>
+                     
+                     </ul></div>
+</li>
+                <li><a href="../../zsjy/zczd.htm" title="招生就业" target="_blank"><span>招生就业</span></a>
+                    <div><ul>
+                        <li><a href="../../zsjy/zczd.htm" title="政策指导" target="_blank"><span>政策指导</span></a></li>  <li><a href="../../zsjy/gzdt.htm" title="工作动态" target="_blank"><span>工作动态</span></a></li>  <li><a href="../../zsjy/zsxx.htm" title="招生信息" target="_blank"><span>招生信息</span></a></li>  <li><a href="../../zsjy/jyxx.htm" title="就业信息" target="_blank"><span>就业信息</span></a></li>  <li><a href="../../zsjy/cxcy.htm" title="创新创业" target="_blank"><span>创新创业</span></a></li>
+                     
+                     </ul></div>
+</li>
+                <li><a href="../../xyzc/zzgk.htm" title="校友之窗" target="_blank"><span>校友之窗</span></a>
+                    <div><ul>
+                        <li><a href="../../xyzc/zzgk.htm" title="组织概况" target="_blank"><span>组织概况</span></a></li>  <li><a href="../../xyzc/xyhd.htm" title="校友活动" target="_blank"><span>校友活动</span></a></li>  <li><a href="../../xyzc/xyfc.htm" title="校友风采" target="_blank"><span>校友风采</span></a></li>
+                     
+                     </ul></div>
+</li>
+                <li><a href="../../pgpj/gcrz1.htm" title="评估评建" target="_blank"><span>评估评建</span></a>
+                    <div><ul>
+                        <li><a href="../../pgpj/gcrz1.htm" title="工程认证" target="_blank"><span>工程认证</span></a></li>  <li><a href="../../pgpj/shpg.htm" title="审核评估" target="_blank"><span>审核评估</span></a></li>
+                     
+                     </ul></div>
+</li>
+                <li><a href="../../bszn/fwcn.htm" title="办事指南" target="_blank"><span>办事指南</span></a>
+                    <div><ul>
+                        <li><a href="../../bszn/fwcn.htm" title="服务承诺" target="_blank"><span>服务承诺</span></a></li>  <li><a href="../../bszn/bslc.htm" title="办事流程" target="_blank"><span>办事流程</span></a></li>  <li><a href="../../bszn/zlxz.htm" title="资料下载" target="_blank"><span>资料下载</span></a></li>  <li><a href="../../bszn/ldxx.htm" title="领导信箱" target="_blank"><span>领导信箱</span></a></li>  <li><a href="../../bszn/lxwm.htm" title="联系我们" target="_blank"><span>联系我们</span></a></li>  <li><a href="../../bszn/yypt.htm" title="应用平台" target="_blank"><span>应用平台</span></a></li>
+                     
+                     </ul></div>
+</li>
+</ul></div>
+        
+    </div></div>
+     <!--内页banner开始-->
+   <div class="jz" style="width: 1280px;height: 175px;"><img src="../../images/nbanner.jpg" /></div>
+     <!--内页banner结束-->
+
+<!-- 头部结束 -->
+
+<!-- main部分开始 -->
+<div class="main cl">
+    <div class="kuaiXun">
+        <div class="biaoTi">
+            <span class="ico">
+    当前位置: 
+                        <a href="../../index.htm">网站首页</a>
+                >>
+                <a href="../../xwgg/xyxw.htm">新闻公告</a>
+                >>
+                <a href="../../xwgg/xygg.htm">学院公告</a>
+                >>
+                正文
+</span>
+        </div><!--biaoTi-->
+        <div class="kuaiXun-con">
+    
+
+<script language="javascript" src="/system/resource/js/dynclicks.js"></script><script language="javascript" src="../../_dwr/interface/NewsvoteDWR.js"></script><script language="javascript" src="../../_dwr/engine.js"></script><script language="javascript" src="/system/resource/js/news/newscontent.js"></script><script language="javascript" src="/system/resource/js/ajax.js"></script><form name="_newscontent_fromname">
+<div class="title">
+  <h3>关于举办南阳理工学院首届智能体大赛的通知</h3>
+     <div><em>发布者：陈可</em> <em>[发表时间]：2026-11-25 </em>  <em>[来源]：计算机与软件学院
+ </em>  <em>
+
+ [浏览次数]： <script>_showDynClicks("wbnews", 2072435098, 37101)</script></em></div>
+</div>
+
+
+
+    <div id="vsb_content" class="single-content"><div class="v_news_content">
+<p style="margin-top: 0px; margin-bottom: 0px; white-space: normal; line-height: 38px; text-align: justify;"><strong><span style="font-size: 16px;">各教学院：</span></strong></p><p style="margin-top: 0px; margin-bottom: 0px; white-space: normal; text-align: justify; text-indent: 32px; line-height: 38px;"><span style="font-size: 16px;">为深入贯彻国家网信办、国家发展改革委、工业和信息化部联合印发的《智能体规范应用与创新发展实施意见》精神，进一步</span><span style="font-size: 16px;">落实学校</span><span style="font-size: 16px;">“</span><span style="font-size: 16px;">以赛促教、以赛促学、赛训结合</span><span style="font-size: 16px;">”</span><span style="font-size: 16px;">的人才培养</span><span style="font-size: 16px;">理念</span><span style="font-size: 16px;">，巩固竞赛成果，扩大</span><span style="font-size: 16px;">赛事</span><span style="font-size: 16px;">受益面，挖掘和培育具备工程落地能力的智能体开发团队，为省级、国家级赛事储备优质项目，推动智能</span><span style="font-size: 16px;">体</span><span style="font-size: 16px;">技术在各学科专业的交叉融合应用，经研究，决定举办南阳理工学院首届智能体大赛。现将有关事宜通知如下：</span></p><p style="margin-top: 0px; margin-bottom: 0px; white-space: normal; text-align: justify; text-indent: 32px; line-height: 38px;"><strong><span style="font-size: 16px;">一、大赛主题</span></strong></p><p style="margin-top: 0px; margin-bottom: 0px; white-space: normal; text-align: justify; text-indent: 32px; line-height: 38px;"><span style="font-size: 16px;">“智</span><span style="font-size: 16px;">启南工</span><span style="font-size: 16px;">·</span><span style="font-size: 16px;">体创</span><span style="font-size: 16px;">未来”——从“能对话”到“能执行”，让创意真正落地。</span></p><p style="margin-top: 0px; margin-bottom: 0px; white-space: normal; text-align: justify; text-indent: 32px; line-height: 38px;"><strong><span style="font-size: 16px;">二、组织机构</span></strong></p><p style="margin-top: 0px; margin-bottom: 0px; white-space: normal; text-align: justify; text-indent: 32px; line-height: 38px;"><span style="font-size: 16px;">大赛由学生处主办，计算机与软件学院承办。大赛设组委会，统筹赛事各项工作</span><span style="font-size: 16px;">。</span><span style="font-size: 16px;">组委会办公室设在计算机与软件学院，具体负责赛事日常组织与联络工作。</span></p><p style="margin-top: 0px; margin-bottom: 0px; white-space: normal; text-align: justify; text-indent: 32px; line-height: 38px;"><strong><span style="font-size: 16px;">三、参赛对象与组队要求</span></strong></p><p style="margin-top: 0px; margin-bottom: 0px; white-space: normal; text-align: justify; text-indent: 32px; line-height: 38px;"><span style="font-size: 16px;">（一）参赛对象</span></p><p style="margin-top: 0px; margin-bottom: 0px; white-space: normal; text-align: justify; text-indent: 32px; line-height: 38px;"><span style="font-size: 16px;">南阳理工学院全日制在校生。</span></p><p style="margin-top: 0px; margin-bottom: 0px; white-space: normal; text-align: justify; text-indent: 32px; line-height: 38px;"><span style="font-size: 16px;">（二）组队要求</span></p><p style="margin-top: 0px; margin-bottom: 0px; white-space: normal; text-align: justify; text-indent: 32px; line-height: 38px;"><span style="font-size: 16px;">1.每队3至5人，设队长1名，指导教师1至2名。</span></p><p style="margin-top: 0px; margin-bottom: 0px; white-space: normal; text-align: justify; text-indent: 32px; line-height: 38px;"><span style="font-size: 16px;">2.每人限报1队，每队限提交1件作品。</span></p><p style="margin-top: 0px; margin-bottom: 0px; white-space: normal; text-align: justify; text-indent: 32px; line-height: 38px;"><span style="font-size: 16px;">3.鼓励跨学院、跨专业组队，促进学科交叉融合。</span></p><p style="margin-top: 0px; margin-bottom: 0px; white-space: normal; text-align: justify; text-indent: 32px; line-height: 38px;"><strong><span style="font-size: 16px;">四、赛道设置</span></strong></p><p style="margin-top: 0px; margin-bottom: 0px; white-space: normal; text-align: justify; text-indent: 32px; line-height: 38px;"><span style="font-size: 16px;">（一）赛道A：企业应用</span></p><p style="margin-top: 0px; margin-bottom: 0px; white-space: normal; text-align: justify; text-indent: 32px; line-height: 38px;"><span style="font-size: 16px;">聚焦企业真实业务场景，如智能客服、流程自动化、数据分析助手、供应链优化等。</span></p><p style="margin-top: 0px; margin-bottom: 0px; white-space: normal; text-align: justify; text-indent: 32px; line-height: 38px;"><span style="font-size: 16px;">（二）赛道B：校地</span><span style="font-size: 16px;">场景</span></p><p style="margin-top: 0px; margin-bottom: 0px; white-space: normal; text-align: justify; text-indent: 32px; line-height: 38px;"><span style="font-size: 16px;">面向校园管理、学习辅助、南阳地方文化传播、乡村振兴等场景，设计轻量化智能体应用。</span></p><p style="margin-top: 0px; margin-bottom: 0px; white-space: normal; text-align: justify; text-indent: 32px; line-height: 38px;"><span style="font-size: 16px;">（三）赛道C：自主创意</span></p><p style="margin-top: 0px; margin-bottom: 0px; white-space: normal; text-align: justify; text-indent: 32px; line-height: 38px;"><span style="font-size: 16px;">由参赛队自主选题，自主设计开发智能体作品。</span></p><p style="margin-top: 0px; margin-bottom: 0px; white-space: normal; text-align: justify; text-indent: 32px; line-height: 38px;"><strong><span style="font-size: 16px;">五、赛程安排</span></strong></p><p style="margin-top: 0px; margin-bottom: 0px; white-space: normal; text-align: justify; text-indent: 32px; line-height: 38px;"><span style="font-size: 16px;">大赛自2026年11月</span><span style="font-size: 16px;">25</span><span style="font-size: 16px;">日开始，至202</span><span style="font-size: 16px;">6</span><span style="font-size: 16px;">年</span><span style="font-size: 16px;">12</span><span style="font-size: 16px;">月</span><span style="font-size: 16px;">25</span><span style="font-size: 16px;">日结束，共</span><span style="font-size: 16px;">4</span><span style="font-size: 16px;">周，分七个阶段进行。</span></p><p style="margin-top: 0px; margin-bottom: 0px; white-space: normal; text-align: justify; text-indent: 32px; line-height: 38px;"><span style="font-size: 16px;">（一）宣传启动（11月</span><span style="font-size: 16px;">25</span><span style="font-size: 16px;">日至11月</span><span style="font-size: 16px;">30</span><span style="font-size: 16px;">日）</span></p><p style="margin-top: 0px; margin-bottom: 0px; white-space: normal; text-align: justify; text-indent: 32px; line-height: 38px;"><span style="font-size: 16px;">发布赛事通知，各学院组织动员，举办</span><span style="font-size: 16px;">相关赛事</span><span style="font-size: 16px;">获奖团队经验分享会。</span></p><p style="margin-top: 0px; margin-bottom: 0px; white-space: normal; text-align: justify; text-indent: 32px; line-height: 38px;"><span style="font-size: 16px;">（二）报名组队（1</span><span style="font-size: 16px;">2</span><span style="font-size: 16px;">月</span><span style="font-size: 16px;">1</span><span style="font-size: 16px;">日至1</span><span style="font-size: 16px;">2</span><span style="font-size: 16px;">月</span><span style="font-size: 16px;">5</span><span style="font-size: 16px;">日）</span></p><p style="margin-top: 0px; margin-bottom: 0px; white-space: normal; text-align: justify; text-indent: 32px; line-height: 38px;"><span style="font-size: 16px;">参赛队通过线上方式填报报名信息，并加入赛事QQ群或学习通课程。</span></p><p style="margin-top: 0px; margin-bottom: 0px; white-space: normal; text-align: justify; text-indent: 32px; line-height: 38px;"><span style="font-size: 16px;">（三）技术培训（1</span><span style="font-size: 16px;">2</span><span style="font-size: 16px;">月</span><span style="font-size: 16px;">6</span><span style="font-size: 16px;">日至1</span><span style="font-size: 16px;">2</span><span style="font-size: 16px;">月</span><span style="font-size: 16px;">10</span><span style="font-size: 16px;">日）</span></p><p style="margin-top: 0px; margin-bottom: 0px; white-space: normal; text-align: justify; text-indent: 32px; line-height: 38px;"><span style="font-size: 16px;">围绕智能体框架、工作流设计、API调用、提示词工程等内容开展培训。</span></p><p style="margin-top: 0px; margin-bottom: 0px; white-space: normal; text-align: justify; text-indent: 32px; line-height: 38px;"><span style="font-size: 16px;">（四）初赛（方案评审，1</span><span style="font-size: 16px;">2</span><span style="font-size: 16px;">月</span><span style="font-size: 16px;">11</span><span style="font-size: 16px;">日至12月</span><span style="font-size: 16px;">1</span><span style="font-size: 16px;">6日）</span></p><p style="margin-top: 0px; margin-bottom: 0px; white-space: normal; text-align: justify; text-indent: 32px; line-height: 38px;"><span style="font-size: 16px;">参赛队提交《智能体设计方案书》，内容包括场景痛点、技术架构和预期效果，由专家盲审。</span></p><p style="margin-top: 0px; margin-bottom: 0px; white-space: normal; text-align: justify; text-indent: 32px; line-height: 38px;"><span style="font-size: 16px;">（五）复赛（作品开发，12月</span><span style="font-size: 16px;">1</span><span style="font-size: 16px;">7日至12月</span><span style="font-size: 16px;">20</span><span style="font-size: 16px;">日）</span></p><p style="margin-top: 0px; margin-bottom: 0px; white-space: normal; text-align: justify; text-indent: 32px; line-height: 38px;"><span style="font-size: 16px;">入围队伍完成智能体搭建与调试，提交演示视频和可运行链接或代码。</span></p><p style="margin-top: 0px; margin-bottom: 0px; white-space: normal; text-align: justify; text-indent: 32px; line-height: 38px;"><span style="font-size: 16px;">（六）决赛（路演答辩，12月</span><span style="font-size: 16px;">21</span><span style="font-size: 16px;">日至12月</span><span style="font-size: 16px;">22</span><span style="font-size: 16px;">日）</span></p><p style="margin-top: 0px; margin-bottom: 0px; white-space: normal; text-align: justify; text-indent: 32px; line-height: 38px;"><span style="font-size: 16px;">现场进行Demo演示和PPT答辩，每队8分钟展示、5分钟问答，由企业专家和校内导师联合评审。</span></p><p style="margin-top: 0px; margin-bottom: 0px; white-space: normal; text-align: justify; text-indent: 32px; line-height: 38px;"><span style="font-size: 16px;">（七）总结表彰（12月</span><span style="font-size: 16px;">23</span><span style="font-size: 16px;">日</span><span style="font-size: 16px;">至</span><span style="font-size: 16px;">12月</span><span style="font-size: 16px;">2</span><span style="font-size: 16px;">5日）</span></p><p style="margin-top: 0px; margin-bottom: 0px; white-space: normal; text-align: justify; text-indent: 32px; line-height: 38px;"><span style="font-size: 16px;">举行颁奖仪式和优秀作品展示，开展</span><span style="font-size: 16px;">优秀</span><span style="font-size: 16px;">队伍选拔集训。</span></p><p style="margin-top: 0px; margin-bottom: 0px; white-space: normal; text-align: justify; text-indent: 32px; line-height: 38px;"><strong><span style="font-size: 16px;">六</span><span style="font-size: 16px;">、奖项设置</span></strong></p><p style="margin-top: 0px; margin-bottom: 0px; white-space: normal; text-align: justify; text-indent: 32px; line-height: 38px;"><span style="font-size: 16px;">（一）学生奖项</span></p><p style="margin-top: 0px; margin-bottom: 0px; white-space: normal; text-align: justify; text-indent: 32px; line-height: 38px;"><span style="font-size: 16px;">设一等奖、二等奖、三等奖，分别按参赛队数的5%、10%、20%评定，颁发</span><span style="font-size: 16px;">奖品及</span><span style="font-size: 16px;">荣誉证书。</span></p><p style="margin-top: 0px; margin-bottom: 0px; white-space: normal; text-align: justify; text-indent: 32px; line-height: 38px;"><span style="font-size: 16px;">（二）指导教师奖项</span></p><p style="margin-top: 0px; margin-bottom: 0px; white-space: normal; text-align: justify; text-indent: 32px; line-height: 38px;"><span style="font-size: 16px;">设优秀指导教师若干名，颁发荣誉证书。</span></p><p style="margin-top: 0px; margin-bottom: 0px; white-space: normal; text-align: justify; text-indent: 32px; line-height: 38px;"><span style="font-size: 16px;">（三）组织奖项</span></p><p style="margin-top: 0px; margin-bottom: 0px; white-space: normal; text-align: justify; text-indent: 32px; line-height: 38px;"><span style="font-size: 16px;">设优秀组织奖3个，按学院评定。</span></p><p style="margin-top: 0px; margin-bottom: 0px; white-space: normal; text-align: justify; text-indent: 32px; line-height: 38px;"><strong><span style="font-size: 16px;">七</span><span style="font-size: 16px;">、报名与材料提交</span></strong></p><p style="margin-top: 0px; margin-bottom: 0px; white-space: normal; text-align: justify; text-indent: 32px; line-height: 38px;"><span style="font-size: 16px;">（一）报名时间</span></p><p style="margin-top: 0px; margin-bottom: 0px; white-space: normal; text-align: justify; text-indent: 32px; line-height: 38px;"><span style="font-size: 16px;">即日起至2026年11月</span><span style="font-size: 16px;">30</span><span style="font-size: 16px;">日。</span></p><p style="margin-top: 0px; margin-bottom: 0px; white-space: normal; text-align: justify; text-indent: 32px; line-height: 38px;"><span style="font-size: 16px;">（二）报名方式</span></p><p style="margin-top: 0px; margin-bottom: 0px; white-space: normal; text-align: justify; text-indent: 32px; line-height: 38px;"><span style="font-size: 16px;">参赛队通过赛事线上报名通道填报报名信息，同时加入赛事QQ群（群号：1135378905），获取赛事通知和培训安排。</span></p><p style="margin-top: 0px; margin-bottom: 0px; white-space: normal; text-align: justify; text-indent: 32px; line-height: 38px;"><span style="font-size: 16px;">（三）材料提交</span></p><p style="margin-top: 0px; margin-bottom: 0px; white-space: normal; text-align: justify; text-indent: 32px; line-height: 38px;"><span style="font-size: 16px;">初赛材料为《智能体设计方案书》（模板见附件</span><span style="font-size: 16px;">2</span><span style="font-size: 16px;">），由参赛队在规定时间内按赛事群公布的方式提交；复赛材料为演示视频和可运行链接或代码。</span></p><p style="margin-top: 0px; margin-bottom: 0px; white-space: normal; text-align: justify; text-indent: 32px; line-height: 38px;"><strong><span style="font-size: 16px;">八</span><span style="font-size: 16px;">、其他事项</span></strong></p><p style="margin-top: 0px; margin-bottom: 0px; white-space: normal; text-align: justify; text-indent: 32px; line-height: 38px;"><span style="font-size: 16px;">（一）参赛作品须为原创作品，不得侵犯第三方知识产权；引用开源代码或模型须注明来源和许可证。</span></p><p style="margin-top: 0px; margin-bottom: 0px; white-space: normal; text-align: justify; text-indent: 32px; line-height: 38px;"><span style="font-size: 16px;">（二）大赛组委会对获奖作品拥有非商业性展示权，包括在官网展示、编入宣传册和教学案例汇编。</span></p><p style="margin-top: 0px; margin-bottom: 0px; white-space: normal; text-align: justify; text-indent: 32px; line-height: 38px;"><span style="font-size: 16px;">（三）本通知未尽事宜，由南阳理工学院智能体大赛组委会负责解释，另行通知。</span></p><p style="margin-top: 0px; margin-bottom: 0px; white-space: normal; text-indent: 32px; line-height: 38px; text-align: justify;"><span style="font-size: 16px;">附件：1.</span><span style="font-size: 16px;"> 竞赛内容与技术要求</span></p><p style="margin-top: 0px; margin-bottom: 0px; white-space: normal; text-indent: 80px; line-height: 38px; text-align: justify;"><span style="font-size: 16px;">2.</span><span style="font-size: 16px;">《智能体设计方案书》模板</span></p><p style="margin-top: 0px; margin-bottom: 0px; white-space: normal; text-indent: 80px; line-height: 38px; text-align: justify;"><span style="font-size: 16px;">3</span><span style="font-size: 16px;">.</span> <span style="font-size: 16px;">决赛评分表（细项）</span></p><p style="margin-top: 0px; margin-right: 85px; margin-bottom: 0px; white-space: normal; text-align: right; line-height: 38px;"><span style="font-size: 16px;">学生处</span></p><p style="margin-top: 0px; margin-right: 85px; margin-bottom: 0px; white-space: normal; text-align: right; line-height: 38px;"><span style="font-size: 16px;">计算机与软件学院</span></p><p style="margin-top: 0px; margin-right: 85px; margin-bottom: 0px; white-space: normal; text-align: right; line-height: 38px;"><span style="font-size: 16px;">2026年11月</span><span style="font-size: 16px;">25</span><span style="font-size: 16px;">日</span></p><p><br></p>
+</div></div><div id="div_vote_id"></div>
+    
+    <p>
+        <UL style="list-style-type:none;"> 
+            <li>附件【<a href="/system/_content/download.jsp?urltype=news.DownloadAttachUrl&owner=2072435098&wbfileid=DCAC72B659842B9B71C513496D9342BF" target="_blank">附件1竞赛内容与技术要求.docx</a>】已下载<span id="nattach19110543"><script language="javascript">getClickTimes(19110543,2072435098,"wbnewsfile","attach")</script></span>次</li>
+            <li>附件【<a href="/system/_content/download.jsp?urltype=news.DownloadAttachUrl&owner=2072435098&wbfileid=FE9005BAF6332C6CD06069C046E280C6" target="_blank">附件2《智能体设计方案书》模板.docx</a>】已下载<span id="nattach19110544"><script language="javascript">getClickTimes(19110544,2072435098,"wbnewsfile","attach")</script></span>次</li>
+            <li>附件【<a href="/system/_content/download.jsp?urltype=news.DownloadAttachUrl&owner=2072435098&wbfileid=46E64F1993AD4F3ED344FDB37B55FCA7" target="_blank">附件3决赛评分表（细项）.docx</a>】已下载<span id="nattach19110545"><script language="javascript">getClickTimes(19110545,2072435098,"wbnewsfile","attach")</script></span>次</li>
+        </UL>
+    </p>
+</form>
+
+
+        </div><!--kuaiXun-con-->
+    </div><!--kuaiXun-->
+</div>
+<!-- main部分结束 -->
+
+<!-- 底部开始 -->
+<div id="footer">
+<div class="w cl">
+<div class="f fl"><!-- 版权内容请在本组件"内容配置-版权"处填写 -->
+<p><p><span style="text-align: center; text-wrap: wrap;">南阳理工学院计算机与软件学院版权所有 Copyright 2017 南阳理工学院计算机与软件学院</span></p></p></div>
+</div></div>
+<!-- 底部结束 -->
+</body>
+</html>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
