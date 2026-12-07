@@ -3128,3 +3128,20 @@
 2026-12-06 19:38:02,718 [INFO] 解析处理完成，本轮解析 1 条；队列状态: {'processed': 689}
 2026-12-06 19:38:02,719 [INFO] 本轮没有新比赛，不推送
 2026-12-06 19:38:02,719 [INFO] ========== 本轮结束 ==========
+2026-12-07 10:59:36,608 [INFO] ========== 本轮开始 ==========
+2026-12-07 10:59:36,643 [INFO] seed_urls 来源发现 1 条
+2026-12-07 10:59:44,667 [INFO] seed_pages 来源发现 0 条
+2026-12-07 10:59:44,667 [INFO] 千帆来源：本轮搜索 15 个 query，每个最多 5 条
+2026-12-07 11:00:03,522 [INFO] qianfan_search 来源发现 23 条
+2026-12-07 11:00:03,545 [INFO] 多来源发现完成，本轮入队/刷新 24 条；队列状态: {'processed': 689, 'resolved': 4}
+2026-12-07 11:00:17,520 [INFO] HTTP Request: POST https://open.bigmodel.cn/api/paas/v4/chat/completions "HTTP/1.1 200 OK"
+2026-12-07 11:00:17,529 [INFO] 比赛已过期或缺少有效截止日期: DOAI 2026 DoBe全球AI创客大会 deadline=2026-12-06
+2026-12-07 11:00:33,876 [INFO] HTTP Request: POST https://open.bigmodel.cn/api/paas/v4/chat/completions "HTTP/1.1 200 OK"
+2026-12-07 11:00:33,878 [INFO] 比赛已过期或缺少有效截止日期: 2026全球校园人工智能算法精英大赛 deadline=2026-12-05
+2026-12-07 11:00:48,291 [INFO] HTTP Request: POST https://open.bigmodel.cn/api/paas/v4/chat/completions "HTTP/1.1 200 OK"
+2026-12-07 11:00:48,293 [INFO] 比赛已过期或缺少有效截止日期: 第十五届中国创新创业大赛‘AI+OPC’创新应用专业赛 deadline=2026-11-26
+2026-12-07 11:01:00,417 [INFO] HTTP Request: POST https://open.bigmodel.cn/api/paas/v4/chat/completions "HTTP/1.1 200 OK"
+2026-12-07 11:01:00,420 [INFO] 比赛已过期或缺少有效截止日期: 星耀计划 deadline=2026-11-30
+2026-12-07 11:01:00,422 [INFO] 解析处理完成，本轮解析 4 条；队列状态: {'processed': 693}
+2026-12-07 11:01:00,422 [INFO] 本轮没有新比赛，不推送
+2026-12-07 11:01:00,422 [INFO] ========== 本轮结束 ==========
