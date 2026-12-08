@@ -3154,3 +3154,20 @@
 2026-12-08 00:56:26,896 [INFO] 解析处理完成，本轮解析 0 条；队列状态: {'processed': 693}
 2026-12-08 00:56:26,896 [INFO] 本轮没有新比赛，不推送
 2026-12-08 00:56:26,896 [INFO] ========== 本轮结束 ==========
+2026-12-08 12:50:34,059 [INFO] ========== 本轮开始 ==========
+2026-12-08 12:50:34,069 [INFO] seed_urls 来源发现 1 条
+2026-12-08 12:50:44,537 [INFO] seed_pages 来源发现 0 条
+2026-12-08 12:50:44,537 [INFO] 千帆来源：本轮搜索 15 个 query，每个最多 5 条
+2026-12-08 12:51:06,937 [INFO] qianfan_search 来源发现 20 条
+2026-12-08 12:51:06,951 [INFO] 多来源发现完成，本轮入队/刷新 21 条；队列状态: {'processed': 693, 'resolved': 5}
+2026-12-08 12:51:20,253 [INFO] HTTP Request: POST https://open.bigmodel.cn/api/paas/v4/chat/completions "HTTP/1.1 200 OK"
+2026-12-08 12:51:20,258 [INFO] 比赛已过期或缺少有效截止日期: 贵安新区智能体应用大赛 deadline=2026-11-29
+2026-12-08 12:51:32,012 [INFO] HTTP Request: POST https://open.bigmodel.cn/api/paas/v4/chat/completions "HTTP/1.1 200 OK"
+2026-12-08 12:51:32,015 [INFO] 发现比赛: 模塑申城·融梦AI体能接力赛
+2026-12-08 12:51:32,954 [WARNING] 网页正文过短: https://baike.baidu.com/item/2026全球校园人工智能算法精英大赛/69966460
+2026-12-08 12:51:50,215 [INFO] HTTP Request: POST https://open.bigmodel.cn/api/paas/v4/chat/completions "HTTP/1.1 200 OK"
+2026-12-08 12:51:50,218 [INFO] 发现比赛: 第二届AI短视频创作大赛
+2026-12-08 12:52:10,500 [WARNING] 抓取网页失败 http://njrb.njdaily.cn/html/2026-12/08/content_54_293290.htm: HTTPConnectionPool(host='njrb.njdaily.cn', port=80): Max retries exceeded with url: /html/2026-12/08/content_54_293290.htm (Caused by ConnectTimeoutError(<HTTPConnection(host='njrb.njdaily.cn', port=80) at 0x77ebfb08fd10>, 'Connection to njrb.njdaily.cn timed out. (connect timeout=20)'))
+2026-12-08 12:52:10,502 [INFO] 解析处理完成，本轮解析 5 条；队列状态: {'processed': 698}
+2026-12-08 12:52:12,195 [INFO] 已推送 2 个新比赛
+2026-12-08 12:52:12,195 [INFO] ========== 本轮结束 ==========
