@@ -3284,3 +3284,13 @@
 2026-12-13 03:28:58,477 [INFO] 解析处理完成，本轮解析 2 条；队列状态: {'processed': 719}
 2026-12-13 03:29:00,884 [INFO] 已推送 1 个新比赛
 2026-12-13 03:29:00,884 [INFO] ========== 本轮结束 ==========
+2026-12-13 15:33:36,309 [INFO] ========== 本轮开始 ==========
+2026-12-13 15:33:36,314 [INFO] seed_urls 来源发现 1 条
+2026-12-13 15:33:49,549 [INFO] seed_pages 来源发现 0 条
+2026-12-13 15:33:49,549 [INFO] 千帆来源：本轮搜索 15 个 query，每个最多 5 条
+2026-12-13 15:34:09,275 [INFO] qianfan_search 来源发现 23 条
+2026-12-13 15:34:09,301 [INFO] 多来源发现完成，本轮入队/刷新 24 条；队列状态: {'processed': 719, 'resolved': 1}
+2026-12-13 15:34:29,430 [WARNING] 抓取网页失败 http://njrb.njdaily.cn/njrb/html/2026-12/08/content_54_293290.htm: HTTPConnectionPool(host='njrb.njdaily.cn', port=80): Max retries exceeded with url: /njrb/html/2026-12/08/content_54_293290.htm (Caused by ConnectTimeoutError(<HTTPConnection(host='njrb.njdaily.cn', port=80) at 0x78488b736a90>, 'Connection to njrb.njdaily.cn timed out. (connect timeout=20)'))
+2026-12-13 15:34:29,433 [INFO] 解析处理完成，本轮解析 1 条；队列状态: {'processed': 720}
+2026-12-13 15:34:29,434 [INFO] 本轮没有新比赛，不推送
+2026-12-13 15:34:29,434 [INFO] ========== 本轮结束 ==========
