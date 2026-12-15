@@ -3334,3 +3334,28 @@
 2026-12-15 09:04:33,097 [INFO] 解析处理完成，本轮解析 1 条；队列状态: {'processed': 728}
 2026-12-15 09:04:33,097 [INFO] 本轮没有新比赛，不推送
 2026-12-15 09:04:33,097 [INFO] ========== 本轮结束 ==========
+2026-12-15 21:13:45,825 [INFO] ========== 本轮开始 ==========
+2026-12-15 21:13:45,830 [INFO] seed_urls 来源发现 1 条
+2026-12-15 21:14:14,002 [INFO] seed_pages 来源发现 0 条
+2026-12-15 21:14:14,002 [INFO] 千帆来源：本轮搜索 15 个 query，每个最多 5 条
+2026-12-15 21:14:34,341 [INFO] qianfan_search 来源发现 22 条
+2026-12-15 21:14:34,382 [INFO] 多来源发现完成，本轮入队/刷新 23 条；队列状态: {'processed': 728, 'resolved': 9}
+2026-12-15 21:14:37,831 [INFO] HTTP Request: POST https://open.bigmodel.cn/api/paas/v4/chat/completions "HTTP/1.1 200 OK"
+2026-12-15 21:14:37,838 [INFO] LLM 判定非比赛: 无人机足球零门槛体验 宝安探索公共文体服务精准供给
+2026-12-15 21:14:50,682 [INFO] HTTP Request: POST https://open.bigmodel.cn/api/paas/v4/chat/completions "HTTP/1.1 200 OK"
+2026-12-15 21:14:50,687 [INFO] 发现比赛: 启影2026全国大学生AIGC短剧大赛
+2026-12-15 21:14:53,664 [INFO] HTTP Request: POST https://open.bigmodel.cn/api/paas/v4/chat/completions "HTTP/1.1 200 OK"
+2026-12-15 21:14:53,667 [INFO] LLM 判定非比赛: 2026年中国（广西）—东盟“AI+法律”应用创新大赛决赛成功举行
+2026-12-15 21:15:05,446 [INFO] HTTP Request: POST https://open.bigmodel.cn/api/paas/v4/chat/completions "HTTP/1.1 200 OK"
+2026-12-15 21:15:05,457 [INFO] 比赛已过期或缺少有效截止日期: 2026年人工智能赋能教育创新应用大赛 deadline=2026-08-15
+2026-12-15 21:15:06,592 [WARNING] 网页正文过短: https://baike.baidu.com/item/2026人工智能应用大赛/69261756
+2026-12-15 21:15:07,467 [WARNING] 网页正文过短: https://baike.baidu.com/item/2026全国通用人工智能创新应用大赛“AI%2B科学智能”专项赛/70100423
+2026-12-15 21:15:20,501 [INFO] HTTP Request: POST https://open.bigmodel.cn/api/paas/v4/chat/completions "HTTP/1.1 200 OK"
+2026-12-15 21:15:20,506 [INFO] 发现比赛: AI话安全·宿安伴我行AI校园宿舍消防安全科普短片大赛
+2026-12-15 21:15:34,212 [INFO] HTTP Request: POST https://open.bigmodel.cn/api/paas/v4/chat/completions "HTTP/1.1 200 OK"
+2026-12-15 21:15:34,217 [INFO] 发现比赛: AI刘伯温大赛2027年春季赛
+2026-12-15 21:15:53,265 [INFO] HTTP Request: POST https://open.bigmodel.cn/api/paas/v4/chat/completions "HTTP/1.1 200 OK"
+2026-12-15 21:15:53,270 [INFO] 发现比赛: 中国石油大学（华东）2026年“金山杯”校园AI创新大赛
+2026-12-15 21:15:53,271 [INFO] 解析处理完成，本轮解析 9 条；队列状态: {'processed': 737}
+2026-12-15 21:15:55,076 [INFO] 已推送 4 个新比赛
+2026-12-15 21:15:55,077 [INFO] ========== 本轮结束 ==========
