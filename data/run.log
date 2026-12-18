@@ -3423,3 +3423,19 @@
 2026-12-17 17:26:09,978 [INFO] 解析处理完成，本轮解析 3 条；队列状态: {'processed': 749}
 2026-12-17 17:26:11,669 [INFO] 已推送 2 个新比赛
 2026-12-17 17:26:11,669 [INFO] ========== 本轮结束 ==========
+2026-12-18 07:45:52,814 [INFO] ========== 本轮开始 ==========
+2026-12-18 07:45:52,913 [INFO] seed_urls 来源发现 1 条
+2026-12-18 07:46:21,893 [INFO] seed_pages 来源发现 0 条
+2026-12-18 07:46:21,893 [INFO] 千帆来源：本轮搜索 15 个 query，每个最多 5 条
+2026-12-18 07:46:37,915 [INFO] qianfan_search 来源发现 15 条
+2026-12-18 07:46:38,177 [INFO] 多来源发现完成，本轮入队/刷新 16 条；队列状态: {'processed': 749, 'resolved': 4}
+2026-12-18 07:46:53,272 [INFO] HTTP Request: POST https://open.bigmodel.cn/api/paas/v4/chat/completions "HTTP/1.1 200 OK"
+2026-12-18 07:46:53,280 [INFO] 发现比赛: KBE社区、Calamus智能体与2027全域无人装备系列赛
+2026-12-18 07:47:08,369 [INFO] HTTP Request: POST https://open.bigmodel.cn/api/paas/v4/chat/completions "HTTP/1.1 200 OK"
+2026-12-18 07:47:08,380 [INFO] 发现比赛: OPC超级个体创新创业大赛
+2026-12-18 07:47:19,411 [INFO] HTTP Request: POST https://open.bigmodel.cn/api/paas/v4/chat/completions "HTTP/1.1 200 OK"
+2026-12-18 07:47:19,449 [INFO] 发现比赛: 2027全域无人装备系列赛
+2026-12-18 07:47:40,092 [WARNING] 抓取网页失败 https://app.myzaker.com/article/6b20b7d61bc8e0b81e000003: HTTPSConnectionPool(host='app.myzaker.com', port=443): Read timed out. (read timeout=20)
+2026-12-18 07:47:40,095 [INFO] 解析处理完成，本轮解析 4 条；队列状态: {'processed': 753}
+2026-12-18 07:47:42,542 [INFO] 已推送 2 个新比赛
+2026-12-18 07:47:42,542 [INFO] ========== 本轮结束 ==========
