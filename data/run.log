@@ -3598,3 +3598,20 @@
 2026-12-24 18:02:21,200 [INFO] 解析处理完成，本轮解析 4 条；队列状态: {'processed': 779}
 2026-12-24 18:02:22,724 [INFO] 已推送 2 个新比赛
 2026-12-24 18:02:22,724 [INFO] ========== 本轮结束 ==========
+2026-12-25 08:36:10,109 [INFO] ========== 本轮开始 ==========
+2026-12-25 08:36:10,117 [INFO] seed_urls 来源发现 1 条
+2026-12-25 08:36:38,359 [INFO] seed_pages 来源发现 0 条
+2026-12-25 08:36:38,360 [INFO] 千帆来源：本轮搜索 15 个 query，每个最多 5 条
+2026-12-25 08:36:55,931 [INFO] qianfan_search 来源发现 17 条
+2026-12-25 08:36:55,942 [INFO] 多来源发现完成，本轮入队/刷新 18 条；队列状态: {'processed': 779, 'resolved': 5}
+2026-12-25 08:37:05,606 [INFO] HTTP Request: POST https://open.bigmodel.cn/api/paas/v4/chat/completions "HTTP/1.1 200 OK"
+2026-12-25 08:37:05,611 [INFO] 发现比赛: 来宾首届麒麟山AI短视频大赛
+2026-12-25 08:37:16,642 [INFO] HTTP Request: POST https://open.bigmodel.cn/api/paas/v4/chat/completions "HTTP/1.1 200 OK"
+2026-12-25 08:37:16,645 [INFO] 发现比赛: 2027宁波通商银行“AI创宁波”大赛
+2026-12-25 08:37:28,643 [INFO] HTTP Request: POST https://open.bigmodel.cn/api/paas/v4/chat/completions "HTTP/1.1 200 OK"
+2026-12-25 08:37:28,645 [INFO] 比赛已过期或缺少有效截止日期: WAICY世界青少年人工智能大赛 deadline=2026-11-16
+2026-12-25 08:37:32,376 [WARNING] 网页正文过短: http://baijiahao.baidu.com/s?id=1885365170564537143&wfr=spider&for=pc
+2026-12-25 08:37:35,809 [WARNING] 网页正文过短: https://blog.csdn.net/weixin_34061440/article/details/172977915
+2026-12-25 08:37:35,812 [INFO] 解析处理完成，本轮解析 5 条；队列状态: {'processed': 784}
+2026-12-25 08:37:38,259 [INFO] 已推送 2 个新比赛
+2026-12-25 08:37:38,259 [INFO] ========== 本轮结束 ==========
