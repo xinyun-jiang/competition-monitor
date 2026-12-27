@@ -1,0 +1,754 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
+<meta name="keywords" content="" />
+<meta name="description" content="" />
+<meta name="author" content="经济观察网 " />
+<meta name="baidu_union_verify" content="408775e14748f2475adb9911f2990a33">
+<meta name="verify-v1" content="sOT5jBB7T1adQvvYvFvIAJjqInu6Fpl4IrxQY8xmP24=" />
+<meta name="verify-v1" content="lbQxqJs+JxJUrmb7XAyfA+xUenItwC4DR5OqyhpVXd4=" />
+<title>面向全国征集！2027宁波通商银行“AI创宁波”大赛发出“征集令” - 经济观察网 － 专业财经新闻网站</title>
+
+<script src="https://img.eeo.com.cn/apps/m/js/device.js"  type="text/javascript" language="javascript"></script>
+
+<script type="text/javascript" src="https://img.eeo.com.cn/pc/js/jquery-1.9.1.min.js" charset="utf-8"></script>
+<script type="text/javascript" src="https://img.eeo.com.cn/templates/2011style/cns/js/index.js"></script>
+<script type="text/javascript" src="https://img.eeo.com.cn/templates/eeo/cns/jsfile/flashWrite.js"></script>
+<script type="text/javascript" src="https://img.eeo.com.cn/templates/2011style/cns/js/zhengwen.js"></script>
+
+
+<script type="text/javascript" src="https://img.eeo.com.cn/pc/bootstrap-3.4.1-dist/js/bootstrap.min.js"></script>
+<script type="text/javascript" src="https://img.eeo.com.cn/pc/js/jquery.dotdotdot.js"></script><!--文本溢出插件-->
+
+<!-- 报名 -->
+<script type="text/javascript">
+    var signObjType = 'Article';
+</script>
+<!-- 最新版本的 Bootstrap 核心 CSS 文件 -->
+<!-- <link rel="stylesheet" href="https://www.eeo.com.cn/zt/2021/upload/bootstrap-3.4.1-dist/css/bootstrap.min.css" /> -->
+<!-- 可选的 Bootstrap 主题文件（一般不用引入） -->
+<link id="bootstraptheme" rel="stylesheet" href="https://img.eeo.com.cn/pc/bootstrap-3.4.1-dist/css/bootstrap-theme.min.css" />
+<!-- 最新的 Bootstrap 核心 JavaScript 文件 -->
+<script src="https://img.eeo.com.cn/pc/bootstrap-3.4.1-dist/js/bootstrap.min.js"></script>
+<script type="text/javascript" src="https://img.eeo.com.cn/js/lib/jquery.cookie.js"></script> <!--定义cookie.js-->
+<style>
+#myModalSign{color:#333; background: none; width: 100%;}
+#myModalSign h4.modal-title{font-size:18px; font-weight: 500;}
+#myModalSign p.sign-msg{font-size:14px;}
+.modal-dialog-sign{margin:auto auto;width:350px;height: 500px;position: absolute;left:0;right: 0;top:0;bottom: 0;}
+.modal-dialog-sign .modal-body{text-align: center;padding:30px 30px 0;box-shadow: none;}
+.modal-dialog-sign .modal-footer{border: 0;text-align: center;padding:0 0 30px}
+.modal-dialog-sign .modal-footer .btn{width:140px;height: 40px;}
+</style>
+<!-- Modal -->
+<div class="modal fade" id="myModalSign" tabindex="-1" role="dialog" aria-labelledby="myModalLabel" style="z-index:9999990">
+<div class="modal-dialog-sign" role="document">
+  <div class="modal-content">
+    <div class="modal-header">
+      <button type="button" class="close" data-dismiss="modal" aria-label="Close" onclick="$('#bootstrapcss').remove()"><span aria-hidden="true">&times;</span></button>
+      <h4 class="modal-title" id="myModalLabel">前往报名</h4>
+    </div>
+    <div class="modal-body panel">
+      <div class="panel_body">
+        <div class="info">
+          <p class="sign-msg">点击报名按钮进行报名，不报名可关闭</p>
+        </div>
+      </div>          
+    </div>
+    <div class="modal-footer">
+      <button type="button" class="btn btn-danger btn-sign">去报名</button>
+    </div>
+  </div>
+</div>
+</div>
+<script type="text/javascript">
+    var apiDomain = 'https://api.eeo.com.cn';
+    var appDomain = 'https://app.eeo.com.cn';
+    var bootCssStr = '<link rel="stylesheet" id="bootstrapcss" href="https://img.eeo.com.cn/pc/bootstrap-3.4.1-dist/css/bootstrap.min.css" />';
+
+    var signUrl = '';
+    var authStr = $.cookie('cmstop_auth');
+    var objUuid = (signObjType == 'Article') ? '1136488' : '';
+    function getAppSignInfo()
+    {
+      $.ajax({
+        type: 'post',
+        url: apiDomain + '/?app=article&controller=synApp&action=getSignInfo&key=9e89202f0cff20029199b19e7882c1fa&sign=eeo',
+        crossDomain: true,
+        data: {objUuid:objUuid,objType:signObjType,authStr:authStr},
+        async: false,
+        dataType: 'json',
+        success:function (data){
+          // console.log(data);
+          var code = data.code;
+          if (code == 200) {
+            showSignModal(data.data);
+            signUrl = data.data.signUrl;
+          }
+        }
+      })
+    }
+
+    function showSignModal(data) {
+        // 报名状态
+        if (data.signUpStatus) {
+          $("#bootstraptheme").before(bootCssStr)
+            setTimeout(function(){
+              $('#myModalSign').modal('hide')
+            },300)
+          
+        } else {
+          //$('.modal-dialog-sign button.close').show(); // 默认显示关闭按钮
+          // 是否强制报名
+          if (data.signUp && data.signMethod) {
+              // 判断登录
+              if (!authStr) {
+                window.location.href = appDomain + '/?app=member&controller=index&action=login&url=' + window.location.href;
+              }
+              
+              $('.modal-header button').hide();
+              $('.sign-msg').html('请先报名，报名后可观看');
+
+
+          }
+          // 是否开启报名
+        　if (data.signUp) {
+            $("#bootstraptheme").before(bootCssStr)
+            setTimeout(function(){
+              $('#myModalSign').modal({
+                    keyboard: false,
+                    show:true,
+                    backdrop:'static',
+                })
+            },300)
+          } else {
+            $('#myModalSign').hide();
+          }
+          
+          
+        }
+    }
+    getAppSignInfo();
+
+    $(".btn-sign").click(function(){
+      window.location.href = signUrl;
+    })
+</script> 
+<link rel="stylesheet" type="text/css" href="https://img.eeo.com.cn/pc/css/style.css" />
+<link rel="stylesheet" type="text/css" href="https://img.eeo.com.cn/2023/css/style.css" />
+<link href="https://img.eeo.com.cn/pc/css/iconfont/iconfont.css" rel="stylesheet" type="text/css" />
+
+<!-- swiper -->
+<script src="https://img.eeo.com.cn/2023/js/swiper_8.4.7/swiper-bundle.min.js" type="text/javascript"></script>
+<link rel="stylesheet" href="https://img.eeo.com.cn/2023/js/swiper_8.4.7/swiper-bundle.min.css" />
+<style>
+    .xd-bottom .xd-b-left .xd-nr p.ql-align-center {text-align:center;}
+    .ql-align-justify{text-align: justify;}
+	.ql-align-center{text-align: center}
+</style>
+
+<!-- 请置于所有广告位代码之前 -->
+<!-- <script type="text/javascript" src="https://cbjs.baidu.com/js/m.js"></script>
+<script type="text/javascript">
+    BAIDU_CLB_preloadSlots("250351","250353","250352","250384");
+</script>
+<script src="https://dup.baidustatic.com/js/os.js"></script> -->
+<!-- header_top 部分 -->
+<script type="text/javascript">
+var author="凤凰网";
+
+$(function(){
+	$('.xd-a-left').click(function(){
+		$(".thiszihao-box-add").slideToggle();   
+	})  
+	 
+	$(".thiszihao-box-add p").click(function(){
+		var thisEle = $(".xd-nr p").css("font-size");  
+		var textFontSize = parseFloat(thisEle , 10);
+		var unit = thisEle.slice(-2); 
+		var cName = $(this).attr("class");
+		if(cName == "thiszihao-jia"){ 
+				textFontSize += 2;
+		}else if(cName == "thiszihao-jian"){
+				textFontSize -= 2;
+		} 
+		$(".xd-nr p").css("font-size",  textFontSize + unit );
+	})
+})	
+
+function hideFocus() {
+	$(".onfocus").hide();
+}
+</script>
+</head>
+
+<body class="index">
+<div class="ad_1000">
+  <script>
+  (function() {
+      var s = "_" + Math.random().toString(36).slice(2);
+      document.write('<div id="' + s + '"></div>');
+      (window.slotbydup=window.slotbydup || []).push({
+          id: '2892025',
+          container: s,
+          size: '1000,90',
+          display: 'inlay-fix'
+      });
+  })();
+  </script>
+</div>  
+  <!-- head开始 -->
+  <div class="head">
+  <div class="head_main">
+    <div class="logo">
+      <img src="https://img.eeo.com.cn/2024/images/logo.jpg" />
+    </div>
+    <div class="user">
+      <p>
+        
+        <a class="fg_logo" href="https://app.eeo.com.cn/?app=member&controller=panel&action=profile" id="nickname"></a>
+        <a class="tc_logo_dl fg_logo">退出</a>
+
+        <a href="https://app.eeo.com.cn/?app=member&controller=index&action=card" target="_blank">激活卡</a>
+        <a href="https://www.eeo.com.cn/epaper/eeocover/1.shtml" target="_blank">电子版</a>
+        <a href="javascript:void(0);" id="card"><img src="https://img.eeo.com.cn/2024/images/card.png" style="width: 16px; height: 16px; margin-bottom: 3px;"> 购物车</a>
+        <a href="https://app.eeo.com.cn/?app=member&controller=index&action=register" target="_blank" class="xd-logo-l">注册</a>
+        <a href="javascript:void(0);" class="login_dl xd-logo-l">登录</a></p>
+      <img src="https://img.eeo.com.cn/2024/images/top_qrcode.png" />
+    </div>
+    <div class="nav_btn">
+      <img src="https://img.eeo.com.cn/2023/images/menu-button.png" />
+    </div>
+  </div>      
+</div>
+<script type="text/javascript">
+  $('#card').click(function(){
+    var localStorageUrl = 'https://jg-mvvm.eeo.com.cn/cart';
+    if ($.cookie(COOKIE_PRE+'auth')) {
+      window.location.href = localStorageUrl;
+    } else {
+      $(".overlay").show();
+      $(".modal").show();
+      $("#login_css").addClass("zoomInDown");
+      localStorage.setItem("localStorageUrl", localStorageUrl);
+    }
+  })
+</script>
+  <!-- head结束 -->
+  <div id="login_css" class="modal pop_login animated" style="top: 135px; left:50%; margin-left: -210px; display: none; ">
+	<div class="p_b_bd ">
+		<div class="img_logo_wp">
+			<img src="https://img.eeo.com.cn/pc/images/logo.png" alt="">
+		</div>
+		<div class="tb_wpb">
+			<div class="hd">
+				<h3>
+					<p class="ts_p"><span class="login_active one">用户名登录</span>/<span class="two">手机号登录</span></p>
+					<p  class="pay_b_logo" style="">还没有账号？<a  href="https://app.eeo.com.cn/?app=member&controller=index&action=register" title="" class="text_cite">免费注册</a></p>
+				</h3>
+			</div>
+			<div class="bd bd_bg fs login_showz">
+    				<p id="al_warn" class="in_box_cite color_red" style="display: none;"></p>
+    				<div class="in_box">
+    					<label  for="username" style="" ></label>
+    					<input  class="in_txt" id="username" type="text" name="username" required="required"  placeholder="用户名："/>
+    				</div>
+    				<div class="in_box">
+    					<label for="password" ></label>
+    					<input name="password" value="" class="in_txt" id="password"  required="required" type="password" placeholder="密码" >
+    				</div>
+    				<div class="in_box in_boxa" style="display:block;">
+    				</div>
+    				<div class="pay_btn">
+    					<input class="login_dl_pd" type="submit" value="登 录" />
+    				</div>
+				<a href="http://app.eeo.com.cn/?app=member&controller=index&action=wxqrlogin" style="color: white">
+					<div style="color: #f6f6f6;background: #1dad17;position: relative;display: flex;padding: 12px 20px;font-size: 18px;justify-content: center;border-radius: 3px;" class="wechat-login qxjg">
+						<img style="display: block;margin-right: 0.4rem;height: 20px;" src="https://img.eeo.com.cn/pc/images/wx_login_icon.png" alt="">
+						微信注册或登录
+					</div>
+				</a>
+    				<p class="pay_a_logo"><a href="https://app.eeo.com.cn/?app=member&controller=index&action=resetpwd" title="忘记密码？" target="_blank" class="text_cite">忘记密码？</a></p>
+    				
+						<div style="height: 20px; width: 100%; clear: both;"></div>
+			</div>
+			<div class="bd bd_bg ft" id="login_phone">
+				<p id="al_warn2" class="in_box_cite color_red" style="display: none;"></p>
+				<div class="in_box">
+					<label  for="username2" style="" ></label>
+					<input  class="in_txt" id="username2" type="text" name="username2" required="required"  placeholder="手机号："/>
+				</div>
+				<div class="in_box" style="overflow: hidden;">
+                    <label  for="register_seccode" style="" ></label>
+                    <input  class="in_txt" id="register_seccode" type="text" name="seccode" required="required"  placeholder="随机验证码：" style="height:6px;width: 200px;float: left;" />
+                    <img src="" id="seccodeimg2" onclick="this.src='http://app.eeo.com.cn/?app=system&controller=seccode&action=image&id='+Math.random()*5;" style="cursor:pointer;padding:0;margin-top:0;border:none; height: 40px;width: 100px;float: right;"/>
+                </div>
+				<div class="in_box" style="overflow: hidden;">
+					<label for="password" ></label>
+					<input name="password2" value="" class="in_txt" id="password2"  style="height:6px;width: 200px;float: left;" required="required" type="text" placeholder="验证码" >
+					<input id="mobile_send1" value="发送短信码" style="padding:0;margin-top:0;border:none; height: 40px;color: #fff;   background-color: #bbbbbb;width: 100px;float: right;" disable="disable"  class="fl-r submit disable button1" type="button">
+
+				</div>
+				<div class="in_box in_boxa" style="display:block;">
+					<p class="pay_a_logo"><a href="https://app.eeo.com.cn/?app=member&controller=index&action=resetpwd" title="忘记密码？" target="_blank" class="text_cite">忘记密码？</a></p>
+				</div>
+				<div class="pay_btn">
+					<div class="code_tj"   style="   background: #e31e27 none repeat scroll 0 0;border-radius: 3px;color: #fff;display: inline-block;font: 18px/45px 微软雅黑;height: 45px;position: relative;text-align: center;width: 100%;border: 0;">登 录</div>
+				</div>
+				<a href="https://app.eeo.com.cn/?app=member&controller=index&action=wxqrlogin" style="color: white">
+					<div style="color: #f6f6f6;background: #1dad17;position: relative;display: flex;padding: 12px 20px;font-size: 18px;justify-content: center;border-radius: 3px;" class="wechat-login qxjg">
+						<img style="display: block;margin-right: 0.4rem;height: 20px;" src="https://img.eeo.com.cn/pc/images/wx_login_icon.png" alt="">
+						微信注册或登录
+					</div>
+				</a>
+			</div>
+		</div>
+		<a id="log_close" class="p_b_close" title="关闭" href="javascript:void(0);">关闭</a>
+	</div>
+</div>
+<div class="overlay" style=" display: none;"></div>	
+<script src="https://img.eeo.com.cn/2023/js/login.js" type="text/javascript" charset="utf-8"></script><!--引用判断 以及效果-->
+<script type="text/javascript" src="https://img.eeo.com.cn/js/config.js"></script><!--定义url-->
+<script type="text/javascript" src="https://img.eeo.com.cn/js/lib/jquery.cookie.js"></script> <!--定义cookie.js-->
+<script type="text/javascript">
+	var http_protocol = document.location.protocol;
+
+    $("#login_css .ts_p .one").click(function () {
+        $(this).addClass("login_active").siblings("span").removeClass("login_active");
+        $("#login_css .fs").addClass("login_showz").siblings(".ft").removeClass("login_showz");
+    })
+    $("#login_css .ts_p .two").click(function () {
+        $(this).addClass("login_active").siblings("span").removeClass("login_active");
+        $("#login_css .ft").addClass("login_showz").siblings(".fs").removeClass("login_showz");
+        $("#seccodeimg2").attr('src', 'http://app.eeo.com.cn/?app=system&controller=seccode&action=image&id='+Math.random()*5);
+    })
+
+    $('#login_phone .code_tj').click(function(){
+        var username2= $("input[name=username2]").val();
+        var password2 = $("input[name=password2]").val();
+        if (!username2) {
+            $('#al_warn2').text('*请输入手机号');
+            $("#al_warn2").show();
+            return false;
+        }
+        if (!password2) {
+            $('#al_warn2').text('*请输入验证码');
+            $('#al_warn2').show();
+            return false;
+        }
+
+        $.ajax({
+            dataType:'jsonp',
+            type:'get',
+            data:{'username2' : username2,'password2':password2,jsonp_callback1:'jsonp_callback1'},
+            url:http_protocol+'//app.eeo.com.cn/?app=member&controller=index&action=codelogin',
+            success:function(res){
+
+            }
+        })
+
+
+    })
+    var getRequest = true; // 是否请求验证码
+    $('#mobile_send1').click(function(){
+        if ($(this).attr('disable') == 'disable' && !getRequest) {
+            return false;
+        }
+        var mobileNum = $('#username2').val();
+        if (!mobileNum) {
+            $('#username2').parent().addClass('border-red');
+            $('#al_warn2').text('*请输入手机号');
+            $("#al_warn2").show();
+            return false;
+        }else{
+            $("#al_warn2").hide();
+        }
+
+
+        if (getRequest) {
+            $.ajax({
+                dataType:'jsonp',
+                type:'get',
+                data:{'mobilenumber' : parseInt($('#username2').val()),'seccode':$('#register_seccode').val(),jsonp_callback:'jsonp_callback'},
+                url:http_protocol+'//app.eeo.com.cn/?app=member&controller=index&action=sendmessages',
+                success:function(res){
+
+                }
+            })
+        }
+    });
+
+    function jsonp_callback(res){
+        if (res.state) {
+			//$('#seccodeimg2').click();
+            var waitTime = 60;
+            var timer = setInterval(function(){
+                $('#mobile_send1').addClass('disable').attr('disable', 'disable');
+
+                $('#mobile_send1').val(--waitTime +'重新获取');
+                if (waitTime == 0) {
+                    clearInterval(timer);
+                    $('#mobile_send1').removeClass('disable').css('cursor','pointer').attr('disable', '').val('重新获取');
+                    getRequest = true;
+                }
+            }, 1000);
+            getRequest = false;
+            alert(res.message);
+        } else {
+            alert(res.error);
+        }
+	}
+
+    function jsonp_callback1(res){
+        if (res.state==true) {
+            window.location.href =http_protocol+'//app.eeo.com.cn/?app=memberpay&controller=index&action=eeoepaper';
+            return false;
+        } else {
+            alert(res.error);
+            window.location.reload();
+            return false;
+        }
+    }
+
+</script>
+
+<!-- 导航开始 -->
+<div class="nav"><div class="nav_main"><ul><li class="text" data-id="b048c7211db949eeb7443cd5b9b3bfe3"><a href="https://www.eeo.com.cn">推荐</a><div class="sub_nav">
+                <dl><dd><a href="https://www.eeo.com.cn/jg/tuijian/jingjiguanchabao/">经济观察报</a></dd><dd><a href="https://www.eeo.com.cn/jg/tuijian/zhengcejiedu/">政策解读</a></dd><dd><a href="https://www.eeo.com.cn/jg/tuijian/shangshigongsi/">上市公司</a></dd><dd><a href="https://www.eeo.com.cn/jg/tuijian/xiandaiguanggao/">现代广告</a></dd><dd><a href="https://www.eeo.com.cn/jg/tuijian/luntanhuodong/">论坛活动</a></dd><dd><a href="https://www.eeo.com.cn/jg/tuijian/wenhuayishu/">文化艺术</a></dd><dd><a href="https://www.eeo.com.cn/jg/tuijian/xinliguancha/">心理观察</a></dd></dl></div></li><li>|</li><li class="text" data-id="13fc583f24f64b248fe42ebc71cdec87"><a href="https://www.eeo.com.cn/jg/kuaixun/">快讯</a><div class="sub_nav">
+        <dl><dd><a href="https://www.eeo.com.cn/jg/kuaixun/">全部</a></dd><dd><a href="https://www.eeo.com.cn/jg/kuaixun/shizheng/">时政</a></dd><dd><a href="https://www.eeo.com.cn/jg/kuaixun/gongsi/">公司</a></dd><dd><a href="https://www.eeo.com.cn/jg/kuaixun/agu/">A股</a></dd><dd><a href="https://www.eeo.com.cn/jg/kuaixun/ganggu/">港股</a></dd><dd><a href="https://www.eeo.com.cn/jg/kuaixun/meigu/">美股</a></dd><dd><a href="https://www.eeo.com.cn/jg/kuaixun/jijin/">基金</a></dd><dd><a href="https://www.eeo.com.cn/jg/kuaixun/shangpin/">商品</a></dd></dl></div></li><li>|</li><li class="text" data-id="6d25131016de4200bf28724e31924406"><a href="https://www.eeo.com.cn/jg/keji/">科技+</a></li><li>|</li><li class="text" data-id="9cdd41e11a114e5d8cbb8be12474aadd"><a href="https://www.eeo.com.cn/jg/jinrong/">金融</a><div class="sub_nav">
+        <dl><dd><a href="https://www.eeo.com.cn/jg/jinrong/licai/">理财</a></dd><dd><a href="https://www.eeo.com.cn/jg/jinrong/yinxing/">银行</a></dd><dd><a href="https://www.eeo.com.cn/jg/jinrong/baoxian/">保险</a></dd><dd><a href="https://www.eeo.com.cn/jg/jinrong/jijin/">基金</a></dd><dd><a href="https://www.eeo.com.cn/jg/jinrong/zhengquan/">证券</a></dd><dd><a href="https://www.eeo.com.cn/jg/jinrong/xintuo/">信托</a></dd></dl></div></li><li>|</li><li class="text" data-id="317476ab2e7b4c34918b73f7d04e2e52"><a href="https://www.eeo.com.cn/jg/chanye/">产业</a><div class="sub_nav">
+        <dl><dd><a href="https://www.eeo.com.cn/jg/chanye/qiche/">汽车</a></dd><dd><a href="https://www.eeo.com.cn/jg/chanye/nengyuan/">能源</a></dd><dd><a href="https://www.eeo.com.cn/jg/chanye/jiaotong/">交通</a></dd><dd><a href="https://www.eeo.com.cn/jg/chanye/tmt/">TMT</a></dd><dd><a href="https://www.eeo.com.cn/jg/chanye/zhijia/">智家</a></dd><dd><a href="https://www.eeo.com.cn/jg/chanye/dikong/">低空</a></dd><dd><a href="https://www.eeo.com.cn/jg/chanye/nongye/">农业</a></dd><dd><a href="https://www.eeo.com.cn/jg/chanye/chengshi/">城市</a></dd><dd><a href="https://www.eeo.com.cn/jg/chanye/wenlv/">文旅</a></dd><dd><a href="https://www.eeo.com.cn/jg/chanye/dayi/">大医</a></dd><dd><a href="https://www.eeo.com.cn/jg/chanye/jiaoyu/">教育</a></dd><dd><a href="https://www.eeo.com.cn/jg/chanye/xiaofei/">消费</a></dd><dd><a href="https://www.eeo.com.cn/jg/chanye/shishang/">时尚</a></dd><dd><a href="https://www.eeo.com.cn/jg/chanye/wenti/">文体</a></dd></dl></div></li><li>|</li><li class="text" data-id="e71afa970ed44f3d9ded2bdccaf9ba78"><a href="https://www.eeo.com.cn/jg/guanchajia/">观察家</a></li><li>|</li><li class="text" data-id="eeca2a456f074ab7a2267abc354a9f61"><a href="https://www.eeo.com.cn/jg/esg/">ESG</a><div class="sub_nav">
+        <dl><dd><a href="https://www.eeo.com.cn/jg/esg/esgxinwen/">ESG新闻</a></dd><dd><a href="https://www.eeo.com.cn/jg/esg/tanxinwen/">碳新闻</a></dd><dd><a href="https://www.eeo.com.cn/jg/esg/yuqingredian/">舆情热点</a></dd><dd><a href="https://www.eeo.com.cn/jg/esg/xingyeyanjiu/">行业研究</a></dd><dd><a href="https://www.eeo.com.cn/eeo/esg/esg_grade.html">上市公司</a></dd></dl></div></li><li>|</li><li class="text" data-id="c6e61ee8fb9f41d9ba0d6a2f241b54e6"><a href="https://www.eeo.com.cn/jg/chuhai/">出海</a></li><li>|</li><li class="text" data-id="4c338867fc73493cb4bbb9280d015526"><a href="https://www.eeo.com.cn/jg/shuping/">书评</a></li><li>|</li><li class="text" data-id="d8fea1b87ded46229173a28e5afb76bc"><a href="https://www.eeo.com.cn/jg/zhuanti/">专题</a></li><li>|</li><li class="text" data-id="8a56e07a43384fa08b068bef27ed7ea3"><a href="https://www.eeo.com.cn/jg/lishidili/">历史地理</a></li><li>|</li><li class="text" data-id="785c6c06c6734d0e90f4849087fb47b7"><a href="https://www.eeo.com.cn/jg/quanqiupinpai/">全球品牌</a><div class="sub_nav">
+        <dl><dd><a href="https://www.eeo.com.cn/jg/quanqiupinpai/mingpinmingqi/">名品名企</a></dd></dl></div></li><li>|</li><li class="text" data-id="6ddadc1706c9a27ded710e361614bafc"><a href="https://www.eeo.com.cn/shipin/">视频</a></li><li>|</li><li class="text" data-id="e7bfdd082927fb1ef803eb333cc789aa"><a href="https://www.eeo.com.cn/jg/zhibo/">直播</a></li><li>|</li><li class="text" data-id="a2a973e0a00e8f3e5d7e3334bfdf9a43"><a href="https://www.eeo.com.cn/jg/tupian/">图片社</a></li></ul>
+            <div class="search">
+            <a href="https://www.eeo.com.cn/search/index.shtml" target="_blank">
+                <img src="https://img.eeo.com.cn/2023/images/search_icon.jpg">
+            </a>
+            </div>
+        </div></div>
+<!-- 导航结束 -->
+			
+<div class="xd-bottom main">
+			<div class="xd-bottom-jz">
+				<div class="xd-b-left">
+					<div class="xd-b-b">
+						<div class="thiszihao-box-add" style="display: none;">
+					                	<p class="thiszihao-jia">+</p>
+					                    <p class="thiszihao-jian">-</p>
+				        </div>
+						<h1>面向全国征集！2027宁波通商银行“AI创宁波”大赛发出“征集令”</h1>
+						<p id="showFocus">
+							<span style="display:none;" data-focus='1'></span>
+							2026-12-23 11:55															<a href="javascript:" class="xd-a-left">
+								<img src="https://img.eeo.com.cn/pc/images/xd-smg.png" alt="" />
+							</a>
+							
+							<a href="javascript:" class="right_ewm">
+								<img class="right_ewm_icon" width="28" height="auto" src="https://img.eeo.com.cn/pc/images/icon_ewm.png" alt="" />
+								<span style="display:none;"><img src="http://upload.eeo.com.cn/erweima/article/1136488.png" width="150"height="150"></span>
+							</a>
+							<script>
+							$('.right_ewm_icon').click(function(){
+								$(this).siblings('span').stop(true,true).slideToggle();
+							})
+							</script>
+						</p>
+						<div class="cls"></div>
+					</div>
+					<div class="xd-nr">
+						
+												<div class="xd-xd-xd-rwm" style="display:none;">
+							<img src="http://upload.eeo.com.cn/erweima/article/1136488.png" width="150"height="150"> <br />
+							扫描二维码分享到朋友圈
+						</div>
+						<div class="xx_boxsing">
+							<!-- 封面图/主视频轮播 -->
+							
+							<p>即日起，2027宁波通商银行“AI 创宁波”大赛正式开启作品征集。大赛以“AI寻迹・共富宁波新图景”为主题，面向全国从事或爱好AI 创作的企业、团体和个人公开征集作品，用AI数字创意定格宁波城乡蝶变、产业提质、民生改善、生态焕新的共富瞬间。</p><p><img loading="lazy" decoding="async" src="https://jg-app.obs.cn-north-4.myhuaweicloud.com/prod/upload/0/png/5B16C5A744DC6FF057498B1A1371D346.png"></p><p>与常规影像赛事不同，本届大赛把“AI”写进了赛制本身：AI辅助创作、AI原生创作、实拍+AI融合创作皆可参赛，只看作品是否有宁波味、是否有网感、是否经得起传播检验。赛事从2026年12月持续至2027年9月，分初赛、决赛两个阶段推进。</p><p><strong>三大赛道并跑，视频文字图片都能上场</strong></p><p>大赛按作品形态设三个赛道，几乎覆盖了当下网络内容创作的全部形态。</p><p>AI视频创作赛道分短视频类、长视频类、短剧类；AI文字创作赛道分微小说类、评论随笔文章类、文案诗歌类；AI图片创作赛道分创意漫画类、绘画海报类、表情动图类。参赛者可在公众号、抖音、视频号、小红书、快手、B站等平台发布作品，再将源文件与参赛表投至对应赛道。</p><p>此外，大赛独开设凉山州专项报名入口，设立【甬凉共富】赛道入口，单独组别、单独评审、单独设置奖项，不和宁波主赛道名额竞争。</p><p>初赛阶段每三个月开展一次季度评选，三个赛道各评出入围奖，季度获奖作品方可晋级决赛。2027年9月，三个赛道的入围作品将不分门类同台竞技，决出冠亚季军各一名，并酌情设置最佳创意奖、最佳人气奖、最佳故事奖、最佳视觉奖等奖项。</p><p><strong>门槛不高，“宁波味”要求不低</strong></p><p>大赛不设地域、身份限制，凡从事或爱好 AI 创作的企业、团体、个人均可参加。但作品要求颇为“苛刻”：</p><p>参赛作品须是2026年10月1日之后首发于各平台的原创作品，文字作品5000字以内；须融入宁波本土元素、突出宁波特色，拒绝无地域特征的通用素材，画质清晰美观、无水印；提交时需附AI工具清单与创作流程，并按《人工智能生成合成内容标识办法》要求添加标识，严禁使用境外 AI 软件。</p><p>大赛同时明确，申报主体须拥有完整著作权，不得侵犯第三人著作权、肖像权、名誉权、隐私权、商标或专利权等合法权益；使用 AI 生成前应确保训练数据合法合规，确保内容真实性与道德性。</p><p><strong>季度滚动评选，专家团把关</strong></p><p>评审环节，每个赛道分别从微博、抖音、小红书、人民视频等平台邀请专家各1位，与宁波本地传播领域专家1位、新媒体客户端资深媒体人1位，共同组成6人专家评审团。每三个月征集截止后，于次月第一周内举行线上评审，综合考量作品导向、传播力度与作品质量打分遴选。评奖结果原则上线上公布，若结合区（县、市）线下活动，则同步在线下公布；决赛结果在线下公布并举行颁奖活动。</p><p><img loading="lazy" decoding="async" src="https://jg-app.obs.cn-north-4.myhuaweicloud.com/prod/upload/0/jpg/8E3401F25D0B59D645CA923626759C6D.jpg"></p><p><strong>新闻多一点：</strong></p><p>一、活动主题</p><p>AI寻迹・共富宁波新图景</p><p>二、组织机构</p><p>指导单位：宁波市委网信办</p><p>主办单位：宁波市互联网发展联合会</p><p>承办单位：潮新闻</p><p>支持单位：宁波通商银行</p><p>三、活动时间</p><p>2026年12月—2027年9月</p><p>四、投稿与咨询</p><p>1.投稿邮箱：【aichuangningbo@163.com】</p><p>2.咨询电话：【18858297818】</p><p>3.邮件标题格式：【AI创宁波 + 赛道名称 + 作品名 + 作者】</p><p>4.邮件附件打包报名表</p><p><img loading="lazy" decoding="async" src="https://jg-app.obs.cn-north-4.myhuaweicloud.com/prod/upload/0/png/A49C1618D5C7C4E0808D5A0FC8DE839E.png"></p><p>扫码下载报名表</p><p>五、赛程安排</p><p>1.初赛：2026年12月 —2027年8月。每三个月开展一次季度评选，每个赛道各评选出入围奖。</p><p>2.决赛：2027年9月。决赛不分赛道，初赛三个赛道获奖作品共同入围评选，产生冠亚季军各一名；酌情设置其他奖项。决赛结果在线下公布并举行颁奖活动。</p><p>六、作品要求</p><p>1.坚持正确政治方向、舆论导向、价值取向，内容积极向上，符合国家法律法规和主流宣传导向，围绕大赛主题，作品理念创新，富有网络传播力。</p><p>2.须是在2026年10月1日之后首发于各平台的原创作品，文字作品限5000字以内。</p><p>3.画质清晰美观，无水印标志，参赛作品须融入宁波本土元素，突出宁波特色，拒绝无地域特征的通用素材。</p><p>4.AI辅助创作、AI原生创作、实拍+AI融合创作等皆可，提交作品时需附上AI工具清单与创作流程，相关AI作品按照《人工智能生成合成内容标识办法》要求添加相关标识。</p><p>5.申报主体需拥有完整的著作权，并保证其所报送的案例不侵犯第三人，包括著作权、肖像权、名誉权、隐私权、商标或专利等在内的合法权益。因作品案例引发任何纠纷，申报者应承担责任并赔偿损失。</p><p>6.作品案例使用AI生成前，应确保使用的数据合法合规。在使用AI制作时，要确保内容的真实性和道德性。</p><p>7.参与作品案例征集即视为同意将申报案例的信息网络传播权、复制权、改编权、汇编权等授权给活动组织单位使用。</p><p>8.严禁使用境外AI软件。</p><p>七、奖项设置</p><p>1.初赛：初赛单赛道单类别设置季度评选优秀作品奖各1名（如有特别优秀的作品可以增加，最高不超过2名），分别奖励5000元；其余为入围奖，入围奖5名左右，无奖金有证书；</p><p>2.决赛：设置冠军、亚军、季军，分别奖励10万元、5万元、2万元；择优设置最佳创意奖、最佳人气奖、最佳故事奖、最佳视觉奖等专项奖及若干特别奖，“最佳”系列奖各奖励2000元。</p><p>八、其他说明</p><p>1.大赛严格落实初赛、决赛两级评审，建立版权核验、材料造假追责机制。</p><p>2.投稿即视为完全认同本赛事全部章程规则，未尽事宜由大赛组委会负责解释。</p><p>3.所有奖金均为税前金额，由承办单位依法代扣代缴个税。</p><p class="jg_content_author">（作者 凤凰网）</p>							<p class="jg_content_author"></p>
+						</div>
+						<div class="xd-xd-xd-newsimg foot_ad"></div>
+
+<!-----------------------------版权声明---------------------------------------->
+											<script type="text/javascript" src="https://yb-public.oss-cn-shanghai.aliyuncs.com/yb-js/jjgcb.js"></script>
+							
+						
+
+<!-----------------------------记者---------------------------------------->
+		
+<!----------------------------------------------------------------------->
+						<div class="xd-lj">
+							<a href="javascript:addFavorite();" target="_self"><img src="https://img.eeo.com.cn/pc/images/xd-ss.png" alt="" /><br />收藏</a>
+							<div class="cls" style="clear: both;"></div>
+						</div>
+					</div>
+
+				</div>
+				
+				
+				
+				
+				
+<div class="xd-b-right">
+	<!--2018/4/2 删除“你可能还想看”栏目html-->
+					<!--<h1>你可能还想看</h1>
+					<div class="xd-sp" style="margin-top: 0px;border-top: 0px solid #ccc;padding-top: 0px;border-bottom:1px solid #ccc;">
+						<div class="svideo_tj" id="svideo_tj" style="background: #f0f0f0;">
+						</div>
+					</div>-->
+					<h1 style="margin-top: 10px;">热新闻</h1>
+					<ul>
+ 				<li >
+					<a href="http://www.eeo.com.cn/2026/1227/1141858.shtml" target="_blank" title="黑客被指借AI入侵银企直连账户，50多家支付机构端口受波及">黑客被指借AI入侵银企直连账户，50多家支付 </a>
+				</li>
+
+								<li >
+					<a href="http://www.eeo.com.cn/2026/1225/1139284.shtml" target="_blank" title="马斯克称日本正在消失：年死亡人数为出生两倍，前10个月自然减少近70万">马斯克称日本正在消失：年死亡人数为出生两 </a>
+				</li>
+
+								<li >
+					<a href="http://www.eeo.com.cn/2026/1225/1140519.shtml" target="_blank" title="闪存先跌、内存仍紧：2027年存储芯片价格怎么走？">闪存先跌、内存仍紧：2027年存储芯片价格怎 </a>
+				</li>
+
+								<li >
+					<a href="http://www.eeo.com.cn/2026/1224/1138914.shtml" target="_blank" title="北大数学教授的奇点之年｜我和我的AI搭子">北大数学教授的奇点之年｜我和我的AI搭子 </a>
+				</li>
+
+								<li >
+					<a href="http://www.eeo.com.cn/2026/1225/1140218.shtml" target="_blank" title="郭为退出神州控股管理层，“神州系”治理格局摇动">郭为退出神州控股管理层，“神州系”治理格 </a>
+				</li>
+
+								<li >
+					<a href="http://www.eeo.com.cn/2026/1225/1139429.shtml" target="_blank" title="燕郊等来了地铁，楼市还在等买家">燕郊等来了地铁，楼市还在等买家 </a>
+				</li>
+
+								<li >
+					<a href="http://www.eeo.com.cn/2026/1226/1140935.shtml" target="_blank" title="对话蔡磊：我可能看不到太阳升起，但我感受到了破晓前的温度">对话蔡磊：我可能看不到太阳升起，但我感受 </a>
+				</li>
+
+								<li >
+					<a href="http://www.eeo.com.cn/2026/1225/1140605.shtml" target="_blank" title="用它，72小时识别金矿 | 我和我的AI搭子">用它，72小时识别金矿 | 我和我的AI搭子 </a>
+				</li>
+
+								<li >
+					<a href="http://www.eeo.com.cn/2026/1225/1139686.shtml" target="_blank" title="猪价创十年新低，2027年能等来反转吗">猪价创十年新低，2027年能等来反转吗 </a>
+				</li>
+
+								<li >
+					<a href="http://www.eeo.com.cn/2026/1225/1139864.shtml" target="_blank" title="专访 | 秦红岭：商业化不是症结，老城活化的短板在审美">专访 | 秦红岭：商业化不是症结，老城活化 </a>
+				</li>
+
+				</ul>			
+					<div class="xd-sp">
+						<h1>
+							视频推荐
+						</h1>
+						<div>
+							<div class="svideo_tj"><a href="https://www.eeo.com.cn/2026/1226/1141722.shtml" target="_blank"><h5><img width="315px" height="177px" src="https://jg-app.obs.cn-north-4.myhuaweicloud.com/prod/upload/0/jpg/C5993A01C938B127CD0CE80FD3DA1A41.jpg" /><span id="bossplay-big-span"></span></h5><p class="xd-p-p-0">继入股欣旺达动力后 小米再增持中创新航</p></a><a href="https://www.eeo.com.cn/2026/1226/1141721.shtml" target="_blank" class="xd-sp-a"><h5><img width="144px" height="81px" src="https://jg-app.obs.cn-north-4.myhuaweicloud.com/prod/upload/0/jpg/1724C0653EFFA6B7F0E1CEBB176D4664.jpg" /><span id="bossplay-min-span"></span></h5><p class="xd-p-p-0" style="padding: 0 10px;">奇瑞新能源：网上流传多项事故图片不实 有AI造假嫌疑</p></a><a href="https://www.eeo.com.cn/2026/1225/1139849.shtml" target="_blank" class="xd-sp-a"><h5><img width="144px" height="81px" src="https://jg-app.obs.cn-north-4.myhuaweicloud.com/prod/upload/0/jpg/B2B1CE0D3CEEA4B9899D399BF4E2B2CD.jpg" /><span id="bossplay-min-span"></span></h5><p class="xd-p-p-0" style="padding: 0 10px;">生活的每一刻，自有从容相伴。</p></a></div>
+							
+						</div>
+					</div>
+
+					<!--<div class="xd-guanggao">
+						<img src="https://img.eeo.com.cn/pc/images/xd-guanggao.png" alt="" />
+					</div>-->
+ 
+					<div class="xd-dz xd-dz-dz-dz">
+						<h1>电子刊物</h1>
+							<div>
+		<img width="240px" src="https://upload.eeo.com.cn/2026/1225/d8b180cef17c3e7c13785716ab30b62e.jpg" alt="" />
+	</div>
+	<div>
+		<a href="https://www.eeo.com.cn/epaper/eeocover/1.shtml" target="_blank">点击进入</a>
+	</div>
+
+
+					</div>
+				</div>
+	
+			<em class="xd-c"></em>
+			</div>
+		
+		</div>
+	
+<link href="https://web.sdk.qcloud.com/player/tcplayer/release/v5.0.0/tcplayer.min.css" rel="stylesheet"/>
+<!--播放器脚本文件-->
+<script src="https://web.sdk.qcloud.com/player/tcplayer/release/v4.6.0/libs/hls.min.1.1.5.js"></script>
+<script src="https://web.sdk.qcloud.com/player/tcplayer/release/v4.6.0/tcplayer.v4.6.0.min.js"></script>
+
+<script type="text/javascript">
+	var swiper = new Swiper('.xx_boxsing .swiper', {
+    autoplay: {
+        delay: 2500,
+        disableOnInteraction: false,
+    },
+    // autoplay:false,
+    // autoHeight: true, //高度随内容变化
+    pagination: {
+      el: '.swiper-pagination',
+      type: 'custom',
+      renderCustom: function (swiper, current, total) {
+        return current + '/' + total;
+      }
+    },
+  });
+  
+
+  $(".xd-nr video").each(function (index) {
+    $(this).attr("id","video_"+index);
+    var m3u8=$(this).attr("src");
+    var poster=$(this).attr("poster");
+    var fileid=$(this).data('fileid');
+
+    if (fileid) {
+      var player = TCPlayer('video_' + index, {
+          fileID: fileid,
+          appID: '1258661566',
+          licenseUrl: 'https://license.vod2.myqcloud.com/license/v2/1258661566_1/v_cube.license',
+      });
+    } else {
+      var player = new TCPlayer('video_' + index, {
+        poster: poster || '',
+        licenseUrl: 'https://license.vod2.myqcloud.com/license/v2/1258661566_1/v_cube.license',
+      });
+      player.src(m3u8);
+    }
+    if($(this).context.offsetParent.className.includes("jg_video")){
+      //swiper视频
+      player.on('playing',function (event) {
+        swiper.autoplay.stop();//视频播放的时候关闭轮播
+      })
+      player.on('pause',function (event) {
+        swiper.autoplay.start();//视频停止的时候开启轮播
+      })
+      player.on('ended',function (event) {
+        swiper.autoplay.start();//视频结束的时候开启轮播
+      })
+    }
+  })
+
+
+  setTimeout(() => {
+    $('.video-js').css('width','100%')
+    $('.video-js').css('height',$('.video-js').width()*9/16)
+    $('.swiper .video-js').css('height','auto')
+    // $('.xd-bottom .xd-b-left .xd-nr .vjs-control-bar span,.xd-bottom .xd-b-left .xd-nr span.vjs-menu-item-text').css({'color':'#fff', 'font-size':'12px', 'margin':0, 'display':'inline'})
+    
+    $('.vjs-time-control span').css('display','inline')
+    $('.vjs-big-play-button span').css('display', 'none')
+  }, 0);
+
+</script>		
+<style>
+	.xx_boxsing .swiper .swiper-slide img{width: 100%;height: 100%;object-fit: cover;}
+.xd-bottom .xd-b-left .xd-nr .vjs-control-bar span,.xd-bottom .xd-b-left .xd-nr span.vjs-menu-item-text,.xd-bottom .xd-b-left .xd-nr .xx_boxsing .tcp-quality-switcher-value p{color:#fff; font-size: 12px; margin: 0;}
+.xd-bottom .xd-b-left .xd-nr .vjs-selected span.vjs-menu-item-text{color:#000;}
+.swiper-pagination {
+  position: absolute;
+  right: 16px;
+  top: 16px;
+  padding: 0 6px;
+  height: 20px;
+  line-height: 20px;
+  background: rgba(0, 0, 0, 0.4);
+  border-radius: 8px;
+  font-size: 12px;
+  font-weight: 400;
+  color: #ffffff;
+  bottom: auto;
+  left: auto;
+  width: fit-content;
+  border-radius: 4px;
+}
+</style> 
+<script>
+var jg_video = $('.jg_video').length;
+if (jg_video) {
+	$('.xd-xd-xd-newsimg').hide();
+}
+
+</script>  		
+<!--增加文章点击量-->
+<script type="text/javascript">
+
+var contentid = "1136488";
+var uuid = "ed60f755bb5d8ff57d212f4c19094c40";
+var appUrl = 'https://app.eeo.com.cn';
+$.ajax({
+    url: appUrl + '/?app=system&controller=content&action=stat&jsoncallback=?&contentid=' + contentid,
+    type: 'GET',
+    dataType: 'json'
+});
+var showFocus = '1';
+var sourceName = '';
+var publishedTime = '2026-12-23 11:55';
+var authorHtml = $('.jg_content_author').html();
+var focusHtml = publishedTime;
+if (uuid && showFocus == '0') {
+	$.ajax({
+    url: appUrl + '/?app=article&controller=index&action=appArticleDetail&uuid=' + uuid,
+    type: 'GET',
+    dataType: 'json',
+    success: function(data) {
+        var focusHtml = '';
+        if (data.code == 200) {
+            showFocus = data.data.topAuthor.showFocus ?? 0;
+            
+            if (showFocus && sourceName) {
+                focusHtml = sourceName + '  <a href="javascript:" onclick="hideFocus()" class="onfocus">关注</a><span>' + publishedTime + '</span>';
+                if (author && !authorHtml) {
+                    $('.jg_content_author').html('（作者 ' + author + '）');
+                }
+            } else {
+                focusHtml = publishedTime;
+            }
+        }
+        $('#showFocus').prepend(focusHtml);
+    }
+	}); 
+}
+</script>
+<script type="text/javascript" src="https://img.eeo.com.cn//pc/js/article_ad.js"></script>       
+<!--增加文章点击量-->
+    <!-- 底部 -->
+    <div class="foot">
+      <div class="foot_main">
+        <div class="foot_logo">
+          <img src="https://img.eeo.com.cn/pc/images/xd-logo-a.png" alt="">
+        </div>
+        <ul>
+          <li>地址：北京市朝阳区小关北里217号越界锦荟园B座西侧501</li>
+          <li>邮编：100029 电话：010-50953088 <!-- 传真：86-10-88510872 --></li>
+          <!-- <li>违法和不良信息举报电话：010-60910566</li> -->
+          <li>举报邮箱：jubao@eeo.com.cn &nbsp;&nbsp;&nbsp;&nbsp;<a href="/jubao.html" target="_blank">举报受理处置规则</a></li>
+          <li id="copyrightYear">Copyright @ 经济观察网 2001-<span id="thisYear">2024</span></li>
+          <li>
+            <a target="_blank" href="https://beian.miit.gov.cn/#/Integrated/index">京ICP备18019893号</a>
+            <a target="_blank" href="http://www.beian.gov.cn/portal/registerSystemInfo?recordcode=11010802028547">
+              <img src="http://img.eeo.com.cn/pc/images/gadh.png" />
+              <span>京公网安备 11010802028547号</span>
+            </a>
+          </li>
+          <li>广播电视节目制作经营许可证 (京)字第12950号</li>
+          <li>增值电信业务经营许可证 B2-20214402</li>
+          <li>京网文[2024]1990-097号</li>
+          <li><a target="_blank" href="https://xyt.xcc.cn/getpcInfo?sn=1557666160340566016&language=CN&certType=8&url=*.eeo.com.cn"><img src="https://xyt.xcc.cn/img/icon/icon8.png" id="img_smv_tem_25_12" style="width: 105px; height: 35px;">
+        </a></li>
+        </ul>
+        <ul style="height: 120px;">
+          <li><a href="https://www.eeo.com.cn/aboutus/banquan.html">版权声明 Copyright</a></li>
+          <li><a href="https://www.eeo.com.cn/aboutus/lianxi.html">联系我们 Contact Us</a></li>
+          <li><a href="https://www.eeo.com.cn/aboutus/aboutus.html">关于我们 About Us</a></li>
+          <li><a href="https://www.eeo.com.cn/friendlink/">友情链接 Links</a></li>
+        </ul>
+        <ul style="border: 0;height: 120px;">
+          <li><a href="https://www.eeo.com.cn/aboutus/job.html">经观招聘 EEO Jobs</a></li>
+          <li><a href="https://www.eeo.com.cn/epaper/eeocover/1.shtml">订购中心 Subscribe</a></li>
+          <!-- <li><a href="https://www.eeo.com.cn/aboutus/published.html">广告刊例 Advertising</a></li> -->
+        </ul>
+      </div>
+    </div>
+
+  </body>
+<script src="https://img.eeo.com.cn/2023/js/main.js" type="text/javascript"></script>
+</html>
