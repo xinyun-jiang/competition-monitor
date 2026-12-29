@@ -1,0 +1,349 @@
+<!DOCTYPE html
+	PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml">
+
+<head>
+	<meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+	<title></title>
+	<meta name="keywords" content="">
+	<meta name="description" content="">
+	<meta name="renderer" content="webkit">
+	<meta http-equiv="X-UA-Compatible" content="IE=edge,chrome=1">
+	<link rel="shortcut icon" type="image/x-icon" href="/staticsg/res/images/favicon.ico?version=20241224">
+
+	<script src="/staticsg/res/js/web/gotoWap.js?version=20261224" type="text/javascript"></script>
+	<link type="text/css" rel="stylesheet" href="/staticsg/res/js/plugin/jquery-images-repeat/css/idangerous.swiper.css">
+	<link type="text/css" rel="stylesheet" href="/staticsg/res/css/web/global.css?version=20261224">
+	<link type="text/css" rel="stylesheet" href="/staticsg/res/css/web/newsDetail.css?version=20261224">
+	<link type="text/css" rel="stylesheet" href="/staticsg/res/css/web/emptyState.css?version=20261224">
+	<script src="/staticsg/res/js/plugin/jquery/jquery.min.js?version=20261224" type="text/javascript"></script>
+	<script src="/staticsg/res/js/plugin/jquery-images-repeat/js/idangerous.swiper.min.js"></script>
+	<script src="/staticsg/res/js/plugin/hls.min.js?version=20261224" type="text/javascript"></script>
+	<script src="/staticsg/res/js/common/common.js?version=20261224" type="text/javascript"></script>
+	<script src="/staticsg/config.js?version=20261224" type="text/javascript"></script>
+	<script src="/staticsg/res/js/web/global.js?version=20261224" type="text/javascript"></script>
+	<script src="/staticsg/res/js/web/offlineCountdown.js?version=20261224" type="text/javascript"></script>
+	<script src="/staticsg/res/js/web/newsDetail.js?version=20261224" type="text/javascript"></script>
+	<script src="/staticsg/res/js/web/newsCountUV.js?version=20261224" type="text/javascript"></script>
+	<script src="/staticsg/res/js/web/advert.js?version=20261224" type="text/javascript"></script>
+
+	<!--[if lt IE 9]>
+    <script src="/staticsg/res/js/plugin/html5shiv.js" type="text/javascript"></script>
+    <![endif]-->
+
+</head>
+
+<body>
+
+	<header class="page-head"></header>
+
+	<section class="page-body">
+		<div class="page-center">
+
+			<section class="news-container">
+
+				<input type="hidden" id="nid" value="{{id}}" />
+				<input type="hidden" id="newstype" value="{{newstype}}" />
+				<input type="hidden" id="videoshowtype" value="{{videoshowtype}}" />
+				<input type="hidden" id="ispraise" value="{{ispraise}}" />
+
+				<!-- 顶部广告区域 -->
+				<section id="advert_section"></section>
+
+				<!-- 标题 -->
+				<h1 class="news-title">{{title}}</h1>
+
+				<!-- 栏目 作者 发布时间等属性 -->
+				<div class="news-attr-section">
+					<div class="news-attr-box">
+						<span class="subsection-icon" onclick="showSubsectionPage('{{sectionid}}', '{{subsectionid}}')">
+							<img alt="" />
+						</span>
+						<span class="subsection-name-box" onclick="showSubsectionPage('{{sectionid}}', '{{subsectionid}}')">
+							<span class="news-attr subsection-name">{{subsectionname}}</span>
+							<span class="news-attr publish-time"></span>
+						</span>
+
+						<span class="right-attr">
+							<span style="margin-right:10px;">
+								<!-- 语音播报（浏览器语音合成，不支持的浏览器自动隐藏） -->
+								<span class="voice-play" id="voicePlay" role="button" tabindex="0" title="语音播报" aria-label="语音播报">
+									<img class="voice-icon voice-icon-default" src="/staticsg/res/images/voice.png" alt="" />
+									<img class="voice-icon voice-icon-playing" src="/staticsg/res/images/voice-playing.png" alt="" />
+								</span>
+								<!-- 语音播报与栏目订阅之间的竖杠（订阅按钮出现后才显示） -->
+								<span class="voice-divider" id="voiceDivider"></span>
+								<!-- 栏目订阅 -->
+								<!-- <input type="hidden" id="subsectionSubscribe" value=""/> -->
+								<span class="subscribe" id="subscribe" onclick="doSubscribe('{{subsectionid}}')">
+									<img src="/staticsg/res/images/subscribe2.png" />
+								</span>
+								<span class="subscribe" id="subscribed">
+									<img src="/staticsg/res/images/subscribed2.png" />
+								</span>
+							</span>
+						</span>
+					</div>
+
+					<div class="news-attr-box">
+						<div style="margin-top:7px;">
+							<span class="news-attr" style="margin-right:12px;">来源：上观新闻</span>
+							<span class="news-attr">作者：{{author}}</span>
+						</div>
+					</div>
+				</div>
+
+				<!-- 摘要 -->
+				<div class="news-summary">
+					<div id="news-summary">{{summary}}</div>
+					<div class="left-border"></div>
+				</div>
+
+				<!-- 题图，不展示，但留给爬虫抓取 -->
+				<img class="news-banner" data-src="{{picurl}}" />
+
+				<!-- 时间线 -->
+				<div class="timeline-section"></div>
+
+				<!-- 此前报道展示区域 -->
+				<div class="before-report-section">
+					<ul class="before-report-list">
+						<li class="report-item">
+							<span class="report-icon">
+								<img src="/staticsg/res/images/report_icon.png" alt="" />
+							</span>
+							<div class="report-title" data-nid="{{brId}}">
+								<span>{{brTitle}}</span>
+								<div class="bottom-line"></div>
+							</div>
+						</li>
+					</ul>
+				</div>
+
+				<!-- 视频 -->
+				<div class="news-video">
+					<video controls="controls" data-id="{{videoid}}" video-news-id="{{id}}" autoplay="autoplay"
+						webkit-playsinline="" preload="" data-poster="{{picurl}}">
+						<source data-src="{{videoName}}" type="video/mp4" />
+					</video>
+				</div>
+
+				<!-- 音频 -->
+				<div class="news-audio"></div>
+
+
+				<!-- 正文 -->
+				<div class="news-content"></div>
+
+				<!-- 投票展示区域 -->
+				<div class="vote-section"></div>
+
+				<!-- 问卷展示区域 -->
+				<div class="naire-section"></div>
+
+				<!-- 活动展示区域 -->
+				<div class="activities-section"></div>
+
+				<!-- 正文底部说明 -->
+				<div class="news-edit-info">
+					<span class="edit-info-item">{{editorLabel}}：<span class="value">{{maineditor}}</span></span>
+					<span class="edit-info-item">文字编辑：<span class="value">{{writerName}}</span></span>
+					<span class="edit-info-item">题图来源：<span class="value">{{picSource}}</span></span>
+					<span class="edit-info-item">图片来源：<span class="value">{{imgSource}}</span></span>
+					<span class="edit-info-item">图片编辑：<span class="value">{{picEditor}}</span></span>
+					<span class="edit-info-item">编辑邮箱：<span class="value">{{writerEmail}}</span></span>
+					<span class="edit-info-item"><span class="value">{{publicityType}}</span></span>
+					<pre class="custom-attr">{{customattr}}</pre>
+					<span class="edit-info-item copyright">【原创】未经正式授权严禁转载本文，侵权必究</span>
+				</div>
+
+				<!-- 底部广告区域 -->
+				<div id="bottom_advert_section"></div>
+
+				<!-- 互动 -->
+				<div class="user-operate-box">
+					<!-- 点赞，评论，收藏 -->
+					<div class="row1">
+						<a class="operate-item news-praise" style="margin-left:0;" href="javascript:void(0);">
+							<img class="btn" data-src="/staticsg/res/images/{{praiseIcon}}" />
+							<span class="item-tips">{{praiseText}}</span>
+						</a>
+						<a class="operate-item news-collect" href="javascript:void(0);">
+							<img class="btn" src="/staticsg/res/images/star.png" />
+							<span class="item-tips">收藏</span>
+						</a>
+					</div>
+
+					<!-- 分享 -->
+					<div class="row2">
+						<a class="operate-item" style="margin-left:0;" href="javascript:doNewsShare(1, {{id}});">
+							<img class="btn" src="/staticsg/res/images/weixin-news.png" />
+							<span class="item-tips">微信</span>
+						</a>
+						<a class="operate-item" href="javascript:doNewsShare(2, {{id}}, '{{title}}', '{{picurl}}');">
+							<img class="btn" src="/staticsg/res/images/weibo-news.png" />
+							<span class="item-tips">微博</span>
+						</a>
+						<a class="operate-item" href="javascript:doNewsShare(3, {{id}}, '{{title}}', '{{picurl}}');">
+							<img class="btn" src="/staticsg/res/images/star.png" />
+							<span class="item-tips">QQ空间</span>
+						</a>
+					</div>
+
+				</div>
+
+			</section>
+
+			<!-- 文章作者区域 -->
+			<section class="author-list-section">
+				<ul class="author-list">
+					<li class="author-item" data-id="{{id}}" onclick="openAuthorPage('{{id}}')">
+						<div class="left">
+							<img class="head-pic" data-src="{{picaddress}}"
+								onerror="this.src='/staticsg/res/images/default-headpic.png'" />
+						</div>
+						<div class="right">
+							<div class="line-1">
+								<span>
+									<span class="author-name">{{name}}</span>
+									<img class="authentication-icon" src="/staticsg/res/images/author/authentication.png" />
+
+								</span>
+								<span class="author-subscribe">
+									<input type="hidden" class="authorSubscribed" value="{{subscribed}}" />
+									<span class="author-subscribed" onclick="subscribeAuthor(this, '{{id}}', 0);"></span>
+									<span class="author-subscribe" onclick="subscribeAuthor(this, '{{id}}', 1);"></span>
+								</span>
+							</div>
+							<div class="line-2">
+								<span class="organize-name">{{organizename}}</span>
+								<span class="depart-name">{{departname}}</span>
+								<span class="author-label">记者</span>
+
+							</div>
+							<!-- <div class="line-3"></div> -->
+							<div class="line-4">{{detail}}</div>
+						</div>
+					</li>
+				</ul>
+			</section>
+
+			<!-- 相关推荐（数据来自 /news/getRelationNewsList）
+				 与「24小时热点」共用同一套三列卡片结构（.news-card-*），只有样式和交互一份代码 -->
+			<section class="news-card-section related-news-container">
+				<div class="news-card-head">相关推荐</div>
+				<div class="news-card-swiper">
+					<ul class="news-card-list">
+						<li class="news-card-item">
+							<a class="news-card-pic" href="newsDetail.html?id={{id}}" target="_blank">
+								<img class="pic" data-src="{{picurl}}" alt="" />
+							</a>
+							<a class="news-card-title" href="newsDetail.html?id={{id}}" target="_blank">{{title}}</a>
+							<div class="news-card-attrs">
+								<a class="attr-item attr-sub" href="{{subsectionUrl}}" target="_blank" data-subid="{{subsectionid}}">{{subsectionname}}</a>
+								<span class="attr-split">|</span>
+								<span class="attr-item">{{publishHours}}</span>
+							</div>
+						</li>
+					</ul>
+					<span class="news-card-arrow news-card-prev" role="button" tabindex="0" aria-label="上一组">
+						<i class="news-card-arrow-icon"></i>
+					</span>
+					<span class="news-card-arrow news-card-next" role="button" tabindex="0" aria-label="下一组">
+						<i class="news-card-arrow-icon"></i>
+					</span>
+				</div>
+			</section>
+
+			<!-- 24小时热点（数据来自 /wx/getHotNews，展示条数以接口返回为准，模板只写一条 li 作样例） -->
+			<section class="news-card-section hot24-section">
+				<div class="news-card-head">24小时热点</div>
+				<div class="news-card-swiper">
+					<ul class="news-card-list">
+						<li class="news-card-item">
+							<a class="news-card-pic" href="newsDetail.html?id={{id}}" target="_blank">
+								<img class="pic" data-src="{{picurl}}" alt="" />
+							</a>
+							<a class="news-card-title" href="newsDetail.html?id={{id}}" target="_blank">{{title}}</a>
+							<div class="news-card-attrs">
+								<a class="attr-item attr-sub" href="{{subsectionUrl}}" target="_blank" data-subid="{{subsectionid}}">{{subsectionname}}</a>
+								<span class="attr-split">|</span>
+								<span class="attr-item">{{publishHours}}</span>
+							</div>
+						</li>
+					</ul>
+					<span class="news-card-arrow news-card-prev" role="button" tabindex="0" aria-label="上一组">
+						<i class="news-card-arrow-icon"></i>
+					</span>
+					<span class="news-card-arrow news-card-next" role="button" tabindex="0" aria-label="下一组">
+						<i class="news-card-arrow-icon"></i>
+					</span>
+				</div>
+			</section>
+
+			<!-- 用户评论 -->
+			<section class="user-comment" id="userComment"></section>
+
+			<!-- 404页面 -->
+			<section class="page-404 sg-empty-state sg-empty-state--offline">
+				<div class="sg-empty-visual-wrap">
+					<img class="sg-empty-shadow" src="/staticsg/res/images/2026/empty-offline-shadow.svg" alt="" />
+					<img class="sg-empty-img" src="/staticsg/res/images/2026/empty-offline.png" alt="此文章不存在或已下线" />
+				</div>
+				<p class="sg-empty-desc">此文章不存在或已下线</p>
+				<div class="sg-offline-redirect">
+					<span class="sg-offline-badge">
+						<img class="sg-offline-badge-bg" src="/staticsg/res/images/2026/empty-offline-badge.svg" alt="" />
+						<span class="sg-offline-countdown-num">3s</span>
+					</span>
+					<span class="sg-offline-redirect-text">即将为您跳转到首页，浏览其他精彩内容...</span>
+				</div>
+			</section>
+
+		</div>
+		<div class="page-right"></div>
+		<div class="clear"></div>
+	</section>
+
+	<footer class="page-foot"></footer>
+
+	<div class="go-top">
+		<img src="/staticsg/res/images/go_top.png?version=20261223" />
+	</div>
+
+	<!-- 侧边栏：上方操作卡片（点赞/收藏/微信/微博）+ 下方扫码卡片 -->
+	<div class="suspension-wrap">
+	<div class="suspension-share">
+		<div class="side-item side-praise">
+			<img class="btn" data-src="/staticsg/res/images/{{praiseIcon}}" />
+			<span class="side-tips">{{praiseText}}</span>
+		</div>
+		<div class="side-item side-collect">
+			<img class="btn" src="/staticsg/res/images/star.png" />
+			<span class="side-tips">收藏</span>
+		</div>
+		<div class="side-item">
+			<a href="javascript:doNewsShare(1, {{id}});">
+				<img class="btn" src="/staticsg/res/images/weixin-news.png" />
+				<span class="side-tips">微信</span>
+			</a>
+		</div>
+		<div class="side-item">
+			<a href="javascript:doNewsShare(2, {{id}}, '{{title}}', '{{picurl}}');">
+				<img class="btn" src="/staticsg/res/images/weibo-news.png" />
+				<span class="side-tips">微博</span>
+			</a>
+		</div>
+	</div>
+
+	<!-- 扫码看：二维码由接口 /news/getWXShareQRCode 生成，src 在 JS 拿到稿件 id 后再赋值 -->
+	<div class="suspension-qr">
+		<img class="qr-img" alt="上观APP扫码看" />
+		<span class="qr-tips">上观APP<br />扫码看</span>
+	</div>
+	</div>
+
+
+</body>
+
+</html>
